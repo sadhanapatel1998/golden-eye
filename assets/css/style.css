@@ -1,0 +1,1811 @@
+/* ==========================================================================
+   GOLDEN EYE — Luxury Eyewear & Optical Fashion Stylesheet
+   Palette: Midnight Plum, Metallic Gold, Soft Lavender, Warm Ivory
+   ========================================================================== */
+
+:root {
+    --ge-primary: #49245E;
+    --ge-primary-dark: #180D26;
+    --ge-primary-light: #754391;
+
+    --ge-gold: #C59A49;
+    --ge-gold-light: #F3D98E;
+    --ge-gold-dark: #9C7331;
+
+    --ge-lavender: #E8D0F0;
+    --ge-ivory: #FAF6EF;
+    --ge-white: #FFFFFF;
+
+    --ge-text: #211B29;
+    --ge-muted: #756D7E;
+    --ge-border: #E5DBE9;
+
+    --ge-gradient: linear-gradient(
+        135deg,
+        #180D26 0%,
+        #49245E 55%,
+        #754391 100%
+    );
+
+    --ge-gold-gradient: linear-gradient(
+        110deg,
+        #9C7331 0%,
+        #E9C77B 45%,
+        #F3D98E 55%,
+        #C59A49 100%
+    );
+
+    --ge-font-heading: 'Jost', system-ui, -apple-system, sans-serif;
+    --ge-font-editorial: 'Jost', system-ui, -apple-system, sans-serif;
+    --ge-font-body: 'Jost', system-ui, -apple-system, sans-serif;
+    --font-primary: 'Jost', system-ui, -apple-system, sans-serif;
+
+    --ge-radius: 0.375rem;
+    --ge-transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base & Typography */
+html {
+    font-family: var(--font-primary);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body.ge-body {
+    font-family: var(--font-primary);
+    color: var(--ge-text);
+    background-color: var(--ge-ivory);
+    overflow-x: hidden;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .ge-font-heading {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.ge-italic-gold {
+    font-family: var(--font-primary);
+    font-style: italic;
+    font-weight: 600;
+    background: var(--ge-gold-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.ge-italic-plum {
+    font-family: var(--font-primary);
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ge-primary);
+}
+
+.text-gold {
+    color: var(--ge-gold) !important;
+}
+
+.text-plum {
+    color: var(--ge-primary) !important;
+}
+
+.border-ge-subtle {
+    border-color: var(--ge-border) !important;
+}
+
+.ge-skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--ge-primary-dark);
+    color: var(--ge-gold-light);
+    padding: 0.65rem 1.25rem;
+    z-index: 9999;
+}
+
+.ge-skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
+/* Focus Accessibility */
+:focus-visible {
+    outline: 2px solid var(--ge-gold);
+    outline-offset: 3px;
+}
+
+/* Kickers & Headings */
+.ge-kicker {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ge-gold-dark);
+}
+
+.ge-section-title {
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.08;
+    margin-bottom: 1rem;
+}
+
+.ge-gold-rule {
+    width: 64px;
+    height: 2px;
+    background: var(--ge-gold-gradient);
+    display: inline-block;
+}
+
+/* Buttons */
+.ge-btn-gold {
+    background: var(--ge-gold-gradient);
+    background-size: 200% auto;
+    color: var(--ge-primary-dark);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.78rem 1.65rem;
+    border: none;
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-btn-gold:hover,
+.ge-btn-gold:focus {
+    background-position: right center;
+    color: var(--ge-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(197, 154, 73, 0.35);
+}
+
+.ge-btn-plum {
+    background: var(--ge-gradient);
+    color: var(--ge-white);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.78rem 1.75rem;
+    border: 1px solid rgba(197, 154, 73, 0.35);
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-btn-plum:hover,
+.ge-btn-plum:focus {
+    color: var(--ge-gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(73, 36, 94, 0.28);
+}
+
+.ge-btn-outline-gold {
+    background: transparent;
+    color: var(--ge-gold-light);
+    border: 1px solid var(--ge-gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.6rem;
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-btn-outline-gold:hover {
+    background: var(--ge-gold);
+    color: var(--ge-primary-dark);
+}
+
+.ge-btn-outline-plum {
+    background: transparent;
+    color: var(--ge-primary);
+    border: 1px solid var(--ge-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.6rem;
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-btn-outline-plum:hover {
+    background: var(--ge-primary);
+    color: var(--ge-white);
+}
+
+.ge-btn-whatsapp-outline {
+    border: 1px solid rgba(243, 217, 142, 0.55);
+    color: var(--ge-gold-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.25rem;
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-btn-whatsapp-outline:hover {
+    background: #25D366;
+    border-color: #25D366;
+    color: #fff;
+}
+
+/* ==========================================================================
+   HEADER (Three-Level Luxury Navigation)
+   ========================================================================== */
+.ge-top-bar {
+    background-color: var(--ge-primary-dark);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.78rem;
+    border-bottom: 1px solid rgba(197, 154, 73, 0.22);
+}
+
+.ge-top-link,
+.ge-top-btn {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.78rem;
+    transition: color 0.25s ease;
+}
+
+.ge-top-link:hover,
+.ge-top-btn:hover {
+    color: var(--ge-gold-light);
+}
+
+.ge-top-divider {
+    color: rgba(197, 154, 73, 0.4);
+}
+
+.ge-top-kicker {
+    letter-spacing: 0.22em;
+    font-size: 0.7rem;
+    color: var(--ge-gold-light);
+    font-weight: 500;
+}
+
+.ge-social-icon {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.88rem;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.ge-social-icon:hover {
+    color: var(--ge-gold-light);
+    transform: translateY(-1px);
+}
+
+.ge-header {
+    background-color: var(--ge-white);
+    border-bottom: 1px solid var(--ge-border);
+    transition: all 0.3s ease;
+    z-index: 1030;
+}
+
+.ge-header.is-scrolled {
+    box-shadow: 0 10px 30px rgba(24, 13, 38, 0.09);
+}
+
+.ge-header.is-scrolled .ge-logo-box {
+    padding: 0.55rem 1.2rem;
+}
+
+.ge-header-inner {
+    min-height: 76px;
+}
+
+.ge-logo-box {
+    display: inline-flex;
+    align-items: center;
+    background: var(--ge-primary-dark);
+    padding: 0.75rem 1.45rem;
+    border-radius: 2px;
+    border-bottom: 2px solid var(--ge-gold);
+    transition: var(--ge-transition);
+}
+
+.ge-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+}
+
+.ge-nav-list {
+    gap: 1.55rem;
+}
+
+.ge-nav-item {
+    position: relative;
+}
+
+.ge-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ge-text);
+    text-decoration: none;
+    padding: 1.6rem 0.15rem;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.ge-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 1.15rem;
+    width: 100%;
+    height: 2px;
+    background: var(--ge-gold-gradient);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-nav-link:hover,
+.ge-nav-link.active {
+    color: var(--ge-primary);
+}
+
+.ge-nav-link:hover::after,
+.ge-nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.ge-nav-caret {
+    font-size: 0.68rem;
+    transition: transform 0.25s ease;
+}
+
+.ge-has-megamenu:hover .ge-nav-caret {
+    transform: rotate(180deg);
+}
+
+/* Mega Menu (Compact Floating Luxury Dropdown) */
+.ge-has-megamenu {
+    position: relative;
+}
+
+.ge-megamenu {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 4px);
+    width: min(860px, 92vw);
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(197, 154, 73, 0.35);
+    border-top: 3px solid var(--ge-gold);
+    border-radius: 12px;
+    box-shadow: 0 28px 64px rgba(24, 13, 38, 0.22), 0 0 0 1px rgba(73, 36, 94, 0.06);
+    padding: 1.5rem 1.75rem 1.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(14px) scale(0.98);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1025;
+}
+
+.ge-megamenu::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 14px;
+    height: 14px;
+    background: var(--ge-white);
+    border-left: 2px solid var(--ge-gold);
+    border-top: 2px solid var(--ge-gold);
+}
+
+.ge-has-megamenu:hover .ge-megamenu,
+.ge-has-megamenu:focus-within .ge-megamenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.ge-mega-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid var(--ge-border);
+}
+
+.ge-mega-viewall {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ge-primary);
+    text-decoration: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    background: var(--ge-ivory);
+    border: 1px solid var(--ge-border);
+    transition: var(--ge-transition);
+}
+
+.ge-mega-viewall:hover {
+    background: var(--ge-primary-dark);
+    color: var(--ge-gold-light);
+    border-color: var(--ge-gold);
+}
+
+.ge-mega-heading {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ge-gold-dark);
+    margin-bottom: 0.85rem;
+}
+
+.ge-mega-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ge-mega-list li + li {
+    margin-top: 0.45rem;
+}
+
+.ge-mega-list a {
+    color: var(--ge-text);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.ge-mega-list a:hover {
+    color: var(--ge-primary);
+    padding-left: 4px;
+}
+
+.ge-mega-shape-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--ge-border);
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--ge-text);
+    font-size: 0.85rem;
+    background: var(--ge-ivory);
+    transition: var(--ge-transition);
+}
+
+.ge-mega-shape-link:hover {
+    border-color: var(--ge-gold);
+    background: var(--ge-white);
+    color: var(--ge-primary);
+    transform: translateY(-2px);
+}
+
+.ge-mega-editorial {
+    position: relative;
+    height: 100%;
+    min-height: 220px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.ge-mega-editorial img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.ge-mega-editorial:hover img {
+    transform: scale(1.06);
+}
+
+.ge-mega-editorial-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(24,13,38,0.12) 0%, rgba(24,13,38,0.85) 100%);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: var(--ge-white);
+}
+
+.ge-mega-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    color: var(--ge-gold-light);
+}
+
+.ge-mega-cta {
+    color: var(--ge-gold-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ge-icon-btn,
+.ge-mobile-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--ge-border);
+    background: var(--ge-ivory);
+    color: var(--ge-primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: var(--ge-transition);
+}
+
+.ge-icon-btn:hover,
+.ge-mobile-toggle:hover {
+    border-color: var(--ge-gold);
+    background: var(--ge-primary-dark);
+    color: var(--ge-gold-light);
+}
+
+.ge-search-drawer {
+    background: var(--ge-ivory);
+    border-top: 1px solid var(--ge-border);
+}
+
+.ge-search-input {
+    border: 1px solid var(--ge-border);
+    background: var(--ge-white);
+    padding: 0.7rem 1rem;
+}
+
+/* Mobile Offcanvas */
+.ge-mobile-offcanvas {
+    background: var(--ge-primary-dark);
+    color: var(--ge-white);
+}
+
+.ge-mobile-offcanvas-header {
+    border-bottom: 1px solid rgba(197, 154, 73, 0.22);
+}
+
+.ge-mobile-nav-list > li > a {
+    display: block;
+    padding: 0.85rem 0;
+    color: var(--ge-white);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-family: var(--ge-font-heading);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ge-mobile-nav-list > li > a.active {
+    color: var(--ge-gold-light);
+}
+
+.ge-mobile-sub a {
+    display: block;
+    padding: 0.5rem 0 0.5rem 1rem;
+    color: var(--ge-lavender);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   SECTION 1: CINEMATIC HERO SLIDER
+   ========================================================================== */
+.ge-hero {
+    position: relative;
+    background: var(--ge-primary-dark);
+    color: var(--ge-white);
+    overflow: hidden;
+    min-height: 86vh;
+}
+
+.ge-hero-swiper {
+    min-height: 86vh;
+}
+
+.ge-hero-slide {
+    position: relative;
+    min-height: 86vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 0 6rem;
+}
+
+.ge-hero-bg-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.ge-hero-bg-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    filter: brightness(0.45) contrast(1.06);
+}
+
+.ge-hero-plum-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 22% 55%, rgba(117, 67, 145, 0.55) 0%, rgba(24, 13, 38, 0.85) 68%, #180D26 100%);
+    z-index: 1;
+}
+
+.ge-hero-bg-word {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--ge-font-heading);
+    font-size: clamp(5rem, 16vw, 14rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: rgba(232, 208, 240, 0.05);
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+    line-height: 0.9;
+}
+
+.ge-hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.ge-hero-title {
+    font-size: clamp(2.6rem, 6vw, 5.2rem);
+    line-height: 1.03;
+    margin: 1rem 0 1.25rem;
+}
+
+.ge-hero-subtitle {
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    color: rgba(250, 246, 239, 0.84);
+    max-width: 520px;
+    margin-bottom: 2rem;
+}
+
+.ge-hero-visual-col {
+    position: relative;
+    z-index: 3;
+}
+
+.ge-hero-mask-frame {
+    position: relative;
+    max-width: 420px;
+    margin-left: auto;
+    border-radius: 220px 220px 18px 18px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+.ge-hero-mask-frame img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+}
+
+.ge-hero-floating-eyewear {
+    position: absolute;
+    left: -12%;
+    bottom: 8%;
+    width: 240px;
+    padding: 0.75rem;
+    background: rgba(24, 13, 38, 0.82);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.ge-hero-floating-eyewear img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.ge-hero-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    right: 0;
+    z-index: 5;
+}
+
+.ge-hero-nav-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 154, 73, 0.5);
+    background: rgba(24, 13, 38, 0.65);
+    color: var(--ge-gold-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--ge-transition);
+}
+
+.ge-hero-nav-btn:hover {
+    background: var(--ge-gold);
+    color: var(--ge-primary-dark);
+}
+
+.ge-hero-progress {
+    width: 160px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.ge-hero-progress-bar {
+    height: 100%;
+    width: 33.33%;
+    background: var(--ge-gold-gradient);
+    transition: width 0.5s ease;
+}
+
+/* ==========================================================================
+   SECTION 2: ANIMATED BRAND MARQUEE
+   ========================================================================== */
+.ge-marquee-strip {
+    background: var(--ge-primary);
+    border-top: 1px solid rgba(197, 154, 73, 0.35);
+    border-bottom: 1px solid rgba(197, 154, 73, 0.35);
+    padding: 0.95rem 0;
+    overflow: hidden;
+}
+
+.ge-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+}
+
+.ge-marquee-item {
+    font-family: var(--ge-font-heading);
+    font-size: 0.95rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ge-gold-light);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   SECTION 3: BENTO EDITORIAL CATEGORIES
+   ========================================================================== */
+.ge-section-ivory {
+    background-color: var(--ge-ivory);
+    padding: 5.5rem 0;
+}
+
+.ge-section-lavender {
+    background: linear-gradient(180deg, #F5EAFA 0%, var(--ge-lavender) 100%);
+    padding: 5.5rem 0;
+}
+
+.ge-section-white {
+    background-color: var(--ge-white);
+    padding: 5.5rem 0;
+}
+
+.ge-section-plum {
+    background: var(--ge-gradient);
+    color: var(--ge-white);
+    padding: 5.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ge-runway-section {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 6.5rem;
+}
+
+.ge-runway-ambient {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(232, 208, 240, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 80%, rgba(197, 154, 73, 0.16) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.ge-runway-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.ge-runway-card {
+    display: block;
+    text-decoration: none;
+    color: var(--ge-white);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-runway-step {
+    margin-top: 2.25rem;
+}
+
+.ge-runway-card:hover {
+    transform: translateY(-10px);
+}
+
+.ge-runway-arch {
+    position: relative;
+    height: 310px;
+    border-radius: 140px 140px 14px 14px;
+    overflow: hidden;
+    border: 2px solid rgba(197, 154, 73, 0.45);
+    background: var(--ge-primary-dark);
+    box-shadow: 0 18px 40px rgba(24, 13, 38, 0.14);
+    transition: border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.ge-runway-card:hover .ge-runway-arch {
+    border-color: var(--ge-gold-light);
+    box-shadow: 0 28px 56px rgba(73, 36, 94, 0.28);
+}
+
+.ge-runway-arch img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-runway-card:hover .ge-runway-arch img {
+    transform: scale(1.08);
+}
+
+.ge-runway-num {
+    position: absolute;
+    top: 1.15rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.22rem 0.7rem;
+    border-radius: 50px;
+    background: rgba(24, 13, 38, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 217, 142, 0.5);
+    color: var(--ge-gold-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.ge-runway-plate {
+    position: relative;
+    z-index: 2;
+    margin: -38px 12px 0;
+    padding: 1rem 1.05rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(24, 13, 38, 0.96) 0%, rgba(73, 36, 94, 0.96) 100%);
+    border: 1px solid rgba(197, 154, 73, 0.48);
+    box-shadow: 0 14px 32px rgba(24, 13, 38, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.ge-runway-card:hover .ge-runway-plate {
+    transform: translateY(-4px);
+    border-color: var(--ge-gold-light);
+}
+
+.ge-runway-tag {
+    display: block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--ge-gold-light);
+    text-transform: uppercase;
+}
+
+.ge-runway-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin: 0.15rem 0 0.1rem;
+    color: var(--ge-white);
+}
+
+.ge-runway-sub {
+    font-size: 0.76rem;
+    color: rgba(250, 246, 239, 0.75);
+}
+
+.ge-runway-arrow {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(243, 217, 142, 0.55);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ge-gold-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: var(--ge-transition);
+}
+
+.ge-runway-card:hover .ge-runway-arrow {
+    background: var(--ge-gold);
+    border-color: var(--ge-gold);
+    color: var(--ge-primary-dark);
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   SECTION 4: ABOUT GOLDEN EYE (Asymmetric Editorial)
+   ========================================================================== */
+.ge-about-editorial {
+    position: relative;
+    overflow: hidden;
+}
+
+.ge-bg-ghost-word {
+    position: absolute;
+    top: 1.5rem;
+    left: -1rem;
+    font-family: var(--ge-font-heading);
+    font-size: clamp(4.5rem, 12vw, 10rem);
+    color: rgba(73, 36, 94, 0.06);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+}
+
+.ge-about-collage {
+    position: relative;
+    min-height: 460px;
+}
+
+.ge-about-photo-main {
+    width: 78%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(197, 154, 73, 0.35);
+    box-shadow: 0 24px 48px rgba(24, 13, 38, 0.16);
+}
+
+.ge-about-photo-overlap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 54%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 4px solid var(--ge-white);
+    box-shadow: 0 20px 44px rgba(24, 13, 38, 0.22);
+}
+
+/* ==========================================================================
+   SECTION 5: FEATURED COLLECTIONS & PRODUCT CARDS
+   ========================================================================== */
+.ge-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.ge-tab-btn {
+    background: var(--ge-white);
+    border: 1px solid var(--ge-border);
+    color: var(--ge-text);
+    padding: 0.55rem 1.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: var(--ge-transition);
+}
+
+.ge-tab-btn:hover,
+.ge-tab-btn.active {
+    background: var(--ge-primary-dark);
+    border-color: var(--ge-gold);
+    color: var(--ge-gold-light);
+}
+
+.ge-product-card {
+    background: var(--ge-white);
+    border: 1px solid var(--ge-border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: var(--ge-transition);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.ge-product-card:hover {
+    border-color: var(--ge-gold);
+    box-shadow: 0 20px 44px rgba(24, 13, 38, 0.1);
+}
+
+.ge-product-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--ge-ivory);
+    overflow: hidden;
+}
+
+.ge-product-img-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ge-product-img-primary,
+.ge-product-img-hover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-product-img-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.ge-product-card:hover .ge-product-img-hover {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+.ge-product-card:hover .ge-product-img-primary {
+    transform: scale(1.04);
+}
+
+.ge-product-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(24, 13, 38, 0.82);
+    color: var(--ge-gold-light);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.65rem;
+    border-radius: 2px;
+}
+
+.ge-product-hover-actions {
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.85rem;
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--ge-transition);
+}
+
+.ge-product-card:hover .ge-product-hover-actions,
+.ge-product-card:focus-within .ge-product-hover-actions {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ge-card-btn-outline,
+.ge-card-btn-gold {
+    flex: 1;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.55rem 0.65rem;
+    border-radius: 2px;
+}
+
+.ge-card-btn-outline {
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ge-primary-dark);
+    border: 1px solid var(--ge-border);
+}
+
+.ge-card-btn-outline:hover {
+    background: var(--ge-primary-dark);
+    color: var(--ge-white);
+}
+
+.ge-card-btn-gold {
+    background: var(--ge-gold-gradient);
+    color: var(--ge-primary-dark);
+    border: none;
+}
+
+.ge-product-body {
+    padding: 1.15rem 1.2rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ge-product-brand {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ge-gold-dark);
+    font-weight: 600;
+}
+
+.ge-product-code {
+    font-size: 0.7rem;
+    color: var(--ge-muted);
+}
+
+.ge-product-title {
+    font-size: 1.18rem;
+    margin: 0.25rem 0 0;
+}
+
+.ge-product-title a {
+    color: var(--ge-text);
+    text-decoration: none;
+}
+
+.ge-product-title a:hover {
+    color: var(--ge-primary);
+}
+
+.ge-swatches {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.ge-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(33, 27, 41, 0.25);
+    display: inline-block;
+}
+
+.ge-product-cat-label {
+    font-size: 0.75rem;
+    color: var(--ge-muted);
+}
+
+/* ==========================================================================
+   SECTION 6: STATEMENT FASHION BANNER
+   ========================================================================== */
+.ge-statement-banner {
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--ge-primary-dark);
+    color: var(--ge-white);
+}
+
+.ge-statement-bg {
+    position: absolute;
+    inset: -8% 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.42);
+}
+
+.ge-statement-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(24,13,38,0.9) 0%, rgba(73,36,94,0.58) 55%, rgba(24,13,38,0.85) 100%);
+}
+
+/* ==========================================================================
+   SECTION 7: EXPLORE BY FRAME SHAPE
+   ========================================================================== */
+.ge-shape-card {
+    display: block;
+    text-decoration: none;
+    background: var(--ge-ivory);
+    border: 1px solid var(--ge-border);
+    padding: 2rem 1.35rem;
+    text-align: center;
+    border-radius: 4px;
+    color: var(--ge-text);
+    transition: var(--ge-transition);
+}
+
+.ge-shape-card:hover {
+    background: var(--ge-primary-dark);
+    border-color: var(--ge-gold);
+    color: var(--ge-white);
+    transform: translateY(-6px);
+}
+
+.ge-shape-card img {
+    width: 118px;
+    height: 46px;
+    margin-bottom: 1rem;
+    transition: transform 0.4s ease;
+}
+
+.ge-shape-card:hover img {
+    transform: scale(1.08);
+}
+
+.ge-shape-name {
+    font-family: var(--ge-font-heading);
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.ge-shape-desc {
+    font-size: 0.8rem;
+    color: var(--ge-muted);
+}
+
+.ge-shape-card:hover .ge-shape-desc {
+    color: var(--ge-lavender);
+}
+
+/* ==========================================================================
+   SECTION 8: MEN & WOMEN SPLIT-SCREEN EDITORIAL
+   ========================================================================== */
+.ge-split-gender {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.ge-split-panel {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    text-decoration: none;
+    color: var(--ge-white);
+}
+
+.ge-split-panel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-split-panel:hover img {
+    transform: scale(1.06);
+}
+
+.ge-split-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 3.5rem;
+    background: linear-gradient(180deg, rgba(24,13,38,0) 0%, rgba(24,13,38,0.88) 100%);
+}
+
+.ge-split-title {
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    margin: 0.25rem 0 0.75rem;
+}
+
+/* ==========================================================================
+   SECTION 9: FEATURED BRANDS MARQUEE
+   ========================================================================== */
+.ge-brand-pill {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 240px;
+    padding: 1.5rem 2rem;
+    border: 1px solid var(--ge-border);
+    background: var(--ge-ivory);
+    border-radius: 3px;
+    text-decoration: none;
+    color: var(--ge-primary-dark);
+    transition: var(--ge-transition);
+}
+
+.ge-brand-pill:hover {
+    border-color: var(--ge-gold);
+    background: var(--ge-white);
+}
+
+.ge-brand-pill-name {
+    font-family: var(--ge-font-heading);
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+}
+
+.ge-brand-pill-origin {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ge-gold-dark);
+}
+
+/* ==========================================================================
+   SECTION 10: WHY CHOOSE GOLDEN EYE (Editorial List, No Generic 4-Box Grid)
+   ========================================================================== */
+.ge-pillar-row {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 1.5rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    align-items: start;
+}
+
+.ge-pillar-num {
+    font-family: var(--ge-font-heading);
+    font-size: 2rem;
+    color: var(--ge-gold);
+    line-height: 1;
+}
+
+/* ==========================================================================
+   SECTION 12: MASONRY GALLERY
+   ========================================================================== */
+.ge-masonry {
+    columns: 3 280px;
+    column-gap: 1.25rem;
+}
+
+.ge-masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    display: block;
+}
+
+.ge-masonry-item img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.ge-masonry-item:hover img {
+    transform: scale(1.05);
+}
+
+.ge-masonry-caption {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(24,13,38,0.85) 100%);
+    color: var(--ge-white);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.ge-masonry-item:hover .ge-masonry-caption {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   SECTION 13: ACCORDION FAQ
+   ========================================================================== */
+.ge-accordion .accordion-item {
+    background: var(--ge-white);
+    border: 1px solid var(--ge-border);
+    margin-bottom: 0.85rem;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ge-accordion .accordion-button {
+    font-family: var(--ge-font-heading);
+    font-size: 1.12rem;
+    color: var(--ge-primary-dark);
+    background: var(--ge-white);
+    padding: 1.25rem 1.5rem;
+    box-shadow: none;
+}
+
+.ge-accordion .accordion-button:not(.collapsed) {
+    background: var(--ge-primary-dark);
+    color: var(--ge-gold-light);
+}
+
+/* ==========================================================================
+   SECTION 14: CONTACT CTA
+   ========================================================================== */
+.ge-cta-section {
+    background: var(--ge-gradient);
+    color: var(--ge-white);
+    padding: 5.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.ge-cta-float-img {
+    max-width: 380px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   INNER PAGE BANNER & CATALOGUE FILTERS & PRODUCT DETAILS
+   ========================================================================== */
+.ge-page-banner {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    background: var(--ge-primary-dark);
+    color: var(--ge-white);
+    overflow: hidden;
+    padding: 4.5rem 0;
+}
+
+.ge-page-banner-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.35);
+}
+
+.ge-page-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(24,13,38,0.92) 0%, rgba(73,36,94,0.68) 100%);
+}
+
+.ge-breadcrumb .breadcrumb-item,
+.ge-breadcrumb .breadcrumb-item a {
+    color: var(--ge-lavender);
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+.ge-breadcrumb .breadcrumb-item.active {
+    color: var(--ge-gold-light);
+}
+
+.ge-filter-sidebar {
+    background: var(--ge-white);
+    border: 1px solid var(--ge-border);
+    padding: 1.5rem;
+    border-radius: 4px;
+}
+
+.ge-detail-main-img {
+    position: relative;
+    border: 1px solid var(--ge-border);
+    background: var(--ge-white);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.ge-detail-main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ge-detail-main-img:hover img {
+    transform: scale(1.08);
+}
+
+.ge-detail-thumb {
+    width: 82px;
+    height: 68px;
+    object-fit: cover;
+    border: 2px solid var(--ge-border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+}
+
+.ge-detail-thumb.active,
+.ge-detail-thumb:hover {
+    border-color: var(--ge-gold);
+}
+
+/* ==========================================================================
+   ENQUIRY MODAL
+   ========================================================================== */
+.ge-modal-content {
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ge-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+.ge-modal-visual {
+    background: var(--ge-gradient);
+    color: var(--ge-white);
+    padding: 2.5rem;
+}
+
+.ge-modal-img-wrap img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(197, 154, 73, 0.4);
+}
+
+.ge-modal-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--ge-gold-light);
+    text-transform: uppercase;
+}
+
+.ge-modal-product-name {
+    font-family: var(--ge-font-heading);
+    font-size: 1.45rem;
+    margin-top: 0.25rem;
+}
+
+.ge-modal-form-wrap {
+    background: var(--ge-ivory);
+    padding: 2.5rem;
+}
+
+.ge-form-control {
+    border: 1px solid var(--ge-border);
+    background: var(--ge-white);
+    padding: 0.7rem 0.95rem;
+    border-radius: 2px;
+}
+
+.ge-form-control:focus {
+    border-color: var(--ge-primary);
+    box-shadow: 0 0 0 0.2rem rgba(73, 36, 94, 0.15);
+}
+
+/* ==========================================================================
+   FOOTER & FLOATING BUTTONS
+   ========================================================================== */
+.ge-footer {
+    background: var(--ge-primary-dark);
+    color: rgba(250, 246, 239, 0.8);
+    padding: 5rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--ge-gold);
+}
+
+.ge-footer-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(117, 67, 145, 0.28) 0%, transparent 70%);
+    top: -160px;
+    right: -120px;
+    pointer-events: none;
+}
+
+.ge-footer-heading {
+    font-size: 1.05rem;
+    color: var(--ge-gold-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.ge-footer-links li + li,
+.ge-footer-contact li + li {
+    margin-top: 0.65rem;
+}
+
+.ge-footer-links a,
+.ge-footer-contact a,
+.ge-footer-legal {
+    color: rgba(250, 246, 239, 0.78);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+}
+
+.ge-footer-links a:hover,
+.ge-footer-contact a:hover,
+.ge-footer-legal:hover {
+    color: var(--ge-gold-light);
+}
+
+.ge-footer-contact li {
+    display: flex;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+}
+
+.ge-footer-contact i {
+    color: var(--ge-gold);
+    margin-top: 0.2rem;
+}
+
+.ge-footer-social {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 154, 73, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ge-gold-light);
+    text-decoration: none;
+    transition: var(--ge-transition);
+}
+
+.ge-footer-social:hover {
+    background: var(--ge-gold);
+    color: var(--ge-primary-dark);
+}
+
+/* Floating Actions */
+.ge-floating-actions {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    z-index: 1020;
+}
+
+.ge-float-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--ge-white);
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(24, 13, 38, 0.28);
+    transition: var(--ge-transition);
+}
+
+.ge-float-whatsapp {
+    background: #25D366;
+}
+
+.ge-float-call {
+    background: var(--ge-primary);
+    border: 1px solid var(--ge-gold);
+}
+
+.ge-float-top {
+    background: var(--ge-primary-dark);
+    border: 1px solid var(--ge-gold);
+    color: var(--ge-gold-light);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+}
+
+.ge-float-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ge-float-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+    color: var(--ge-white);
+}
+
+/* ==========================================================================
+   HOMEPAGE ENHANCEMENTS (Hero Chips, Collage Badges, Pillar Hover)
+   ========================================================================== */
+.ge-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 154, 73, 0.35);
+    color: var(--ge-ivory);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.ge-hero-chip i {
+    color: var(--ge-gold-light);
+}
+
+.ge-bento-sub {
+    font-size: 0.85rem;
+    color: rgba(250, 246, 239, 0.78);
+    margin-top: 0.25rem;
+}
+
+.ge-about-badge {
+    position: absolute;
+    top: 1.5rem;
+    left: -1rem;
+    background: var(--ge-primary-dark);
+    border: 1px solid var(--ge-gold);
+    padding: 0.85rem 1.25rem;
+    border-radius: 6px;
+    box-shadow: 0 16px 36px rgba(24, 13, 38, 0.28);
+    z-index: 3;
+}
+
+.ge-boutique-float-card {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 1.5rem;
+    background: rgba(24, 13, 38, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    padding: 1rem 1.35rem;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    z-index: 3;
+}
+
+.text-lavender {
+    color: var(--ge-lavender);
+}
+
+.ge-pillar-row {
+    transition: background-color 0.3s ease, padding-left 0.3s ease;
+    border-radius: 6px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.ge-pillar-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 1.25rem;
+}

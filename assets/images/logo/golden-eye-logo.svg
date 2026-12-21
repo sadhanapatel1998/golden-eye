@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72" role="img" aria-label="Golden Eye - A Signature Eyewear Boutique">
+  <defs>
+    <linearGradient id="geGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C7331"/>
+      <stop offset="40%" stop-color="#E9C77B"/>
+      <stop offset="65%" stop-color="#F3D98E"/>
+      <stop offset="100%" stop-color="#C59A49"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem: Stylized Luxury Eye -->
+  <g transform="translate(8, 12)">
+    <path d="M4 24 C16 6, 44 6, 56 24 C44 42, 16 42, 4 24 Z" fill="none" stroke="url(#geGoldGrad)" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="30" cy="24" r="10.5" fill="none" stroke="url(#geGoldGrad)" stroke-width="2"/>
+    <circle cx="30" cy="24" r="4.2" fill="url(#geGoldGrad)"/>
+    <path d="M30 5 L30 9 M30 39 L30 43 M12 11 L15 14 M48 11 L45 14" stroke="url(#geGoldGrad)" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="76" y="37" font-family="'Bodoni Moda', Georgia, serif" font-size="25" font-weight="600" letter-spacing="4" fill="url(#geGoldGrad)">GOLDEN EYE</text>
+  <text x="78" y="54" font-family="'DM Sans', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="3.2" fill="#E8D0F0">A SIGNATURE EYEWEAR BOUTIQUE</text>
+</svg>

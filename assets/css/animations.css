@@ -1,0 +1,72 @@
+/* ==========================================================================
+   GOLDEN EYE — Keyframe & Micro-Interaction Animations
+   ========================================================================== */
+
+@keyframes geMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes geFloatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes gePulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+    70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+@keyframes geGoldShimmer {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.ge-marquee-track {
+    animation: geMarqueeScroll 32s linear infinite;
+}
+
+.ge-marquee-strip:hover .ge-marquee-track {
+    animation-play-state: paused;
+}
+
+.ge-float-anim {
+    animation: geFloatSlow 5.5s ease-in-out infinite;
+}
+
+.ge-float-whatsapp {
+    animation: gePulseRing 2.6s infinite;
+}
+
+.ge-shimmer-text {
+    background-size: 200% auto;
+    animation: geGoldShimmer 6s ease infinite;
+}
+
+/* Modal Smooth Entrance */
+.ge-enquiry-modal.show .ge-modal-content {
+    animation: geModalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes geModalPop {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
