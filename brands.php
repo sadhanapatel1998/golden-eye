@@ -1,6 +1,6 @@
 <?php
-$pageTitle = "Brands & Collections | Golden Eye";
-$metaDescription = "Explore curated eyewear collections and house labels available for enquiry at Golden Eye.";
+$pageTitle = "Designer Brands | Golden Eye — Sector 67, Gurugram";
+$metaDescription = "Explore authentic designer eyewear from Tom Ford, Gucci, Prada, Versace, Ray-Ban, and Oakley at Golden Eye, M3M Urbana Premium, Sector 67, Gurugram.";
 $activePage = "brands";
 
 require_once __DIR__ . '/includes/config.php';
@@ -20,8 +20,8 @@ ob_start();
                 <li class="breadcrumb-item active" aria-current="page">Brands</li>
             </ol>
         </nav>
-        <h1 class="display-4 fw-bold mb-2">Curated <span class="ge-italic-gold">Labels &amp; Edits</span></h1>
-        <p class="lead opacity-75 mb-0" style="max-width: 620px;">Temporary collection placeholders showcasing our editorial eyewear houses. Final brand roster will be updated upon confirmation.</p>
+        <h1 class="display-4 fw-bold mb-2">Designer <span class="ge-italic-gold">Eyewear Brands</span></h1>
+        <p class="lead opacity-75 mb-0" style="max-width: 660px;">Shop authentic designer sunglasses and optical frames from Tom Ford, Gucci, Prada, Versace, Ray-Ban, Oakley, and more at M3M Urbana Premium, Sector 67, Gurugram.</p>
     </div>
 </section>
 

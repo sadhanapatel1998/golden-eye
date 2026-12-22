@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="sqFrame" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E132B"/>
+      <stop offset="50%" stop-color="#49245E"/>
+      <stop offset="100%" stop-color="#9C7331"/>
+    </linearGradient>
+    <linearGradient id="sqLens" x1="0" y1="16" x2="0" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#211B29" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#754391" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect x="26" y="16" width="82" height="62" rx="12" fill="url(#sqLens)" stroke="url(#sqFrame)" stroke-width="6"/>
+  <rect x="152" y="16" width="82" height="62" rx="12" fill="url(#sqLens)" stroke="url(#sqFrame)" stroke-width="6"/>
+  <path d="M108 32 Q130 27 152 32" stroke="#C59A49" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M38 24 L68 24 L42 66 L34 60 Z" fill="#FFFFFF" fill-opacity="0.24"/>
+  <path d="M164 24 L194 24 L168 66 L160 60 Z" fill="#FFFFFF" fill-opacity="0.24"/>
+  <rect x="16" y="28" width="10" height="4" rx="2" fill="#C59A49"/>
+  <rect x="234" y="28" width="10" height="4" rx="2" fill="#C59A49"/>
+</svg>

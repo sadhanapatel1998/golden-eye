@@ -27,8 +27,30 @@ $detailUrl = 'product-details.php?slug=' . urlencode($pSlug);
             <?php endif; ?>
         </a>
         <span class="ge-product-badge"><?= e(ge_label($pShape)); ?></span>
-        <div class="ge-product-hover-actions">
-            <a href="<?= e($detailUrl); ?>" class="btn ge-card-btn-outline">View Details</a>
+    </div>
+
+    <div class="ge-product-body">
+        <div>
+            <div class="d-flex align-items-center justify-content-between mb-1">
+                <span class="ge-product-brand"><?= e($pBrand); ?></span>
+                <span class="ge-product-code"><?= e(strtoupper($pId)); ?></span>
+            </div>
+            <h3 class="ge-product-title">
+                <a href="<?= e($detailUrl); ?>"><?= e($pName); ?></a>
+            </h3>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between mt-3 pt-2 border-top border-ge-subtle">
+            <div class="ge-swatches" aria-label="Available finishes">
+                <?php foreach ($pColors as $hex): ?>
+                    <span class="ge-swatch" style="background-color: <?= e($hex); ?>;" title="Finish <?= e($hex); ?>"></span>
+                <?php endforeach; ?>
+            </div>
+            <span class="ge-product-cat-label"><?= e(ge_label($pCategory)); ?></span>
+        </div>
+
+        <div class="ge-product-footer-actions d-flex gap-2 mt-3">
+            <a href="<?= e($detailUrl); ?>" class="btn ge-card-btn-outline">Details</a>
             <button
                 type="button"
                 class="btn ge-card-btn-gold ge-enquiry-btn"
@@ -40,24 +62,6 @@ $detailUrl = 'product-details.php?slug=' . urlencode($pSlug);
                 data-bs-target="#geEnquiryModal">
                 Enquire Now
             </button>
-        </div>
-    </div>
-
-    <div class="ge-product-body">
-        <div class="d-flex align-items-center justify-content-between mb-1">
-            <span class="ge-product-brand"><?= e($pBrand); ?></span>
-            <span class="ge-product-code"><?= e(strtoupper($pId)); ?></span>
-        </div>
-        <h3 class="ge-product-title">
-            <a href="<?= e($detailUrl); ?>"><?= e($pName); ?></a>
-        </h3>
-        <div class="d-flex align-items-center justify-content-between mt-2 pt-2 border-top border-ge-subtle">
-            <div class="ge-swatches" aria-label="Available finishes">
-                <?php foreach ($pColors as $hex): ?>
-                    <span class="ge-swatch" style="background-color: <?= e($hex); ?>;" title="Finish <?= e($hex); ?>"></span>
-                <?php endforeach; ?>
-            </div>
-            <span class="ge-product-cat-label"><?= e(ge_label($pCategory)); ?></span>
         </div>
     </div>
 </article>

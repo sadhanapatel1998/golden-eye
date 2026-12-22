@@ -60,8 +60,7 @@ $heroBanners = [
 <div class="ge-marquee-strip" aria-label="Golden Eye Highlights">
     <div class="ge-marquee-track">
         <?php for ($i = 0; $i < 4; $i++): ?>
-            <span class="ge-marquee-item">SIGNATURE STYLE &bull; TIMELESS FRAMES &bull; MODERN VISION &bull; GOLDEN EYE
-                &bull;</span>
+            <span class="ge-marquee-item">M3M URBANA PREMIUM, SECTOR 67 &bull; GURUGRAM &bull; SINCE 2019 &bull; FREE CERTIFIED EYE TEST &bull; GOLDEN EYE &bull;</span>
         <?php endfor; ?>
     </div>
 </div>
@@ -147,7 +146,7 @@ $heroBanners = [
             <div class="col-lg-6">
                 <div class="ge-about-collage">
                     <div class="ge-about-arch-frame">
-                        <img src="https://images.unsplash.com/photo-1677123718817-5a203404d638?auto=format&fit=crop&w=900&q=80"
+                        <img src="assets/images/about/about-img.jpg"
                             alt="Golden Eye Lifestyle Portrait" class="ge-about-photo-main" loading="lazy">
                     </div>
                     <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
@@ -162,35 +161,15 @@ $heroBanners = [
                 </div>
             </div>
             <div class="col-lg-6">
-                <span class="ge-kicker">THE GOLDEN EYE EXPERIENCE</span>
+                <span class="ge-kicker">GURUGRAM'S TRUSTED EYEWEAR STORE &bull; SINCE 2019</span>
                 <h2 class="ge-section-title mt-2">Eyewear That Speaks <span class="ge-italic-plum">Your Style.</span></h2>
                 <p class="lead text-dark mb-3">
-                    At Golden Eye, frames are never treated as an afterthought&mdash;they are the centerpiece of personal expression.
+                    Serving Sector 67, Gurugram since 2019, Golden Eye is your destination at M3M Urbana Premium for authentic designer eyewear and personalized eye care.
                 </p>
                 <p class="text-muted mb-4">
-                    Our boutique pairs high-fashion optical curation with attentive, one-on-one styling guidance. Rather than rushing through an automated cart, every client receives bespoke advice on silhouette, lens craft, and comfort.
+                    From Tom Ford, Gucci, Prada, Versace, Ray-Ban, and Oakley to advanced prescription lenses, comfortable contact lenses, and a FREE eye test by our certified optometrist&mdash;everything is curated under one roof.
                 </p>
 
-                <div class="row g-3 mb-4">
-                    <div class="col-sm-4 col-6">
-                        <div class="ge-about-mini-pill">
-                            <i class="bi bi-gem text-gold"></i>
-                            <span>Curated Frames</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-6">
-                        <div class="ge-about-mini-pill">
-                            <i class="bi bi-eyedropper text-gold"></i>
-                            <span>Bespoke Lenses</span>
-                        </div>
-                    </div>
-                    <div class="col-sm-4 col-12">
-                        <div class="ge-about-mini-pill">
-                            <i class="bi bi-person-check text-gold"></i>
-                            <span>Private Fitting</span>
-                        </div>
-                    </div>
-                </div>
 
                 <div class="d-flex flex-wrap gap-3">
                     <a href="about.php" class="btn ge-btn-plum rounded-pill px-4 ge-magnetic">
@@ -239,24 +218,81 @@ $heroBanners = [
     </div>
 </section>
 
-<!-- SECTION 6: STATEMENT FASHION BANNER -->
-<section class="ge-statement-banner">
-    <div class="ge-statement-bg"
-        style="background-image: url('https://images.unsplash.com/photo-1547194444-a435dc9fc2aa?auto=format&fit=crop&w=1400&q=80');"
-        data-parallax="true"></div>
-    <div class="ge-statement-overlay"></div>
-    <div class="container-xl position-relative z-2 py-5">
-        <div class="row">
-            <div class="col-lg-8">
-                <span class="ge-kicker text-gold">SIGNATURE PHILOSOPHY</span>
-                <h2 class="display-3 fw-bold mt-2 mb-3">Ordinary Is Not <span class="ge-italic-gold">Your Style.</span>
-                </h2>
-                <p class="lead text-light opacity-75 mb-4" style="max-width: 560px;">
-                    Step beyond mass-market frames into sculpted acetates, jewel-toned gradients, and featherlight
-                    metals chosen to elevate your presence.
-                </p>
-                <a href="collections.php" class="btn ge-btn-gold">Discover Signature Pieces</a>
+<!-- SECTION 6: DESIGNER BRAND CAMPAIGN MOSAIC -->
+<section class="ge-brand-mosaic-section ge-reveal-section">
+    <div class="ge-brand-mosaic-bg" style="background-image: url('https://images.unsplash.com/photo-1547194444-a435dc9fc2aa?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+    <div class="ge-brand-mosaic-overlay" aria-hidden="true"></div>
+    <div class="container-xl position-relative z-2">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4 gap-3">
+            <div>
+                <span class="ge-kicker text-gold">AUTHENTIC DESIGNER HOUSES</span>
+                <h2 class="ge-section-title text-white mt-2 mb-0">World-Class <span class="ge-italic-gold">Eyewear Brands.</span></h2>
             </div>
+            <a href="brands.php" class="btn ge-btn-outline-gold rounded-pill px-4">All Designer Houses <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+
+        <div class="ge-brand-mosaic-grid">
+            <!-- Left Tall Spotlight Tile: Ray-Ban -->
+            <a href="collections.php?brand=Ray-Ban" class="ge-mosaic-tile ge-mosaic-feature">
+                <img src="assets/images/brand/ray-ban.jpg" alt="Ray-Ban Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-badge">FLAGSHIP ICON</span>
+                    <div class="mt-auto">
+                        <h3 class="ge-mosaic-feature-title">Ray-Ban</h3>
+                        <p class="ge-mosaic-sub mb-3">Timeless Aviators, Wayfarers &amp; polarized sun classics curated at Sector 67.</p>
+                        <span class="ge-mosaic-cta">Explore Ray-Ban <i class="bi bi-arrow-up-right ms-1"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Right 2x3 Grid -->
+            <a href="collections.php?brand=Tom+Ford" class="ge-mosaic-tile">
+                <img src="assets/images/brand/tom-ford.jpg" alt="Tom Ford Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">LUXURY COUTURE</span>
+                    <h3 class="ge-mosaic-title">TOM FORD</h3>
+                </div>
+            </a>
+
+            <a href="collections.php?brand=Gucci" class="ge-mosaic-tile">
+                <img src="assets/images/brand/gucci.jpg" alt="Gucci Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">ITALIAN FASHION</span>
+                    <h3 class="ge-mosaic-title">GUCCI</h3>
+                </div>
+            </a>
+
+            <a href="collections.php?brand=Prada" class="ge-mosaic-tile">
+                <img src="assets/images/brand/prada.jpg" alt="Prada Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">MILANESE CRAFT</span>
+                    <h3 class="ge-mosaic-title">PRADA</h3>
+                </div>
+            </a>
+
+            <a href="collections.php?brand=Versace" class="ge-mosaic-tile">
+                <img src="assets/images/brand/versace.jpg" alt="Versace Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">STATEMENT GLAMOUR</span>
+                    <h3 class="ge-mosaic-title">VERSACE</h3>
+                </div>
+            </a>
+
+            <a href="collections.php?brand=Oakley" class="ge-mosaic-tile">
+                <img src="assets/images/brand/oakley.jpg" alt="Oakley Eyewear" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">PERFORMANCE OPTICS</span>
+                    <h3 class="ge-mosaic-title">OAKLEY</h3>
+                </div>
+            </a>
+
+            <a href="brands.php" class="ge-mosaic-tile ge-mosaic-more">
+                <img src="https://images.unsplash.com/photo-1547194444-a435dc9fc2aa?auto=format&fit=crop&w=800&q=80" alt="All Designer Brands at Golden Eye" loading="lazy">
+                <div class="ge-mosaic-overlay">
+                    <span class="ge-mosaic-tag">M3M URBANA PREMIUM</span>
+                    <h3 class="ge-mosaic-title">&amp; MORE <i class="bi bi-arrow-up-right ms-1"></i></h3>
+                </div>
+            </a>
         </div>
     </div>
 </section>
@@ -264,188 +300,83 @@ $heroBanners = [
 <!-- SECTION 7: EXPLORE BY FRAME SHAPE -->
 <section class="ge-section-white ge-reveal-section">
     <div class="container-xl">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
-            <div>
+        <div class="text-center mx-auto mb-5" style="max-width: 660px;">
+            <div class="ge-kicker-lined mb-2">
+                <span class="ge-kicker-line"></span>
                 <span class="ge-kicker">SILHOUETTE GUIDE</span>
-                <h2 class="ge-section-title mt-2 mb-0">Find Your Perfect <span class="ge-italic-plum">Frame.</span></h2>
+                <span class="ge-kicker-line"></span>
             </div>
-            <div class="d-flex gap-2">
-                <button type="button" class="ge-hero-nav-btn bg-dark text-gold ge-shape-prev"
-                    aria-label="Previous frame shape"><i class="bi bi-arrow-left"></i></button>
-                <button type="button" class="ge-hero-nav-btn bg-dark text-gold ge-shape-next"
-                    aria-label="Next frame shape"><i class="bi bi-arrow-right"></i></button>
-            </div>
+            <h2 class="ge-section-title mb-2">Find Your Perfect <span class="ge-italic-plum">Frame.</span></h2>
+            <p class="text-muted mb-0">Explore eight iconic eyewear silhouettes tailored to complement your face shape and personal style.</p>
         </div>
 
-        <div class="swiper ge-shapes-swiper" id="geShapesSwiper">
-            <div class="swiper-wrapper">
-                <?php foreach ($frameShapes as $shape): ?>
-                    <div class="swiper-slide">
-                        <a href="collections.php?shape=<?= e($shape['slug']); ?>" class="ge-shape-card">
-                            <img src="<?= e($shape['svg']); ?>" alt="<?= e($shape['name']); ?> frame silhouette"
-                                loading="lazy">
-                            <h3 class="ge-shape-name"><?= e($shape['name']); ?></h3>
-                            <p class="ge-shape-desc mb-0"><?= e($shape['desc']); ?></p>
-                        </a>
-                    </div>
-                <?php endforeach; ?>
+        <div class="ge-shapes-slider-wrap position-relative">
+            <button type="button" class="ge-hero-nav-btn ge-shape-nav ge-shape-prev" aria-label="Previous frame shape">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button type="button" class="ge-hero-nav-btn ge-shape-nav ge-shape-next" aria-label="Next frame shape">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+            <div class="swiper ge-shapes-swiper" id="geShapesSwiper">
+                <div class="swiper-wrapper">
+                    <?php foreach ($frameShapes as $idx => $shape):
+                        $pngPath = 'assets/images/shapes/' . $shape['slug'] . '.png';
+                        $shapeImg = file_exists(__DIR__ . '/' . $pngPath) ? $pngPath : $shape['svg'];
+                        $shapeTheme = $idx % 2 === 0 ? 'gold' : 'plum';
+                    ?>
+                        <div class="swiper-slide">
+                            <a href="collections.php?shape=<?= e($shape['slug']); ?>" class="ge-shape-card ge-shape-<?= e($shapeTheme); ?>">
+                                <span class="ge-shape-num">0<?= $idx + 1; ?></span>
+                                <div class="ge-shape-stage">
+                                    <img src="<?= e($shapeImg); ?>" alt="<?= e($shape['name']); ?> eyewear frame" loading="lazy">
+                                </div>
+                                <h3 class="ge-shape-name"><?= e($shape['name']); ?></h3>
+                                <p class="ge-shape-desc mb-3"><?= e($shape['desc']); ?></p>
+                                <span class="ge-shape-pill">Explore <i class="bi bi-arrow-right ms-1"></i></span>
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- SECTION 8: MEN AND WOMEN SPLIT-SCREEN EDITORIAL -->
-<section class="ge-split-gender" aria-label="Collections by Gender">
+<!-- SECTION 8: FULL-WIDTH INTERACTIVE EDITORIAL TRIPTYCH (Men, Women & Children) -->
+<section class="ge-split-gender" aria-label="Collections for Him, Her and Children">
     <a href="collections.php?gender=men" class="ge-split-panel">
-        <img src="https://images.unsplash.com/photo-1678815951417-25bd9b100f58?auto=format&fit=crop&w=1100&q=80"
+        <img src="assets/images/about/men.jpg"
             alt="Men's Eyewear Collection" loading="lazy">
+        <span class="ge-split-badge">01 &bull; MEN</span>
         <div class="ge-split-overlay">
             <span class="ge-kicker text-gold">ARCHITECTURAL EDGE</span>
             <h2 class="ge-split-title">For <span class="ge-italic-gold">Him</span></h2>
-            <span class="text-gold small text-uppercase fw-semibold">Explore Men's Edit <i
-                    class="bi bi-arrow-right ms-2"></i></span>
+            <span class="ge-split-cta">Explore Men's Edit <i class="bi bi-arrow-right ms-2"></i></span>
         </div>
     </a>
+
     <a href="collections.php?gender=women" class="ge-split-panel">
-        <img src="https://images.unsplash.com/photo-1672093977441-949375db52e1?auto=format&fit=crop&w=1100&q=80"
+        <img src="assets/images/about/women.jpg"
             alt="Women's Eyewear Collection" loading="lazy">
+        <span class="ge-split-badge">02 &bull; WOMEN</span>
         <div class="ge-split-overlay">
             <span class="ge-kicker text-gold">COUTURE POISE</span>
             <h2 class="ge-split-title">For <span class="ge-italic-gold">Her</span></h2>
-            <span class="text-gold small text-uppercase fw-semibold">Explore Women's Edit <i
-                    class="bi bi-arrow-right ms-2"></i></span>
+            <span class="ge-split-cta">Explore Women's Edit <i class="bi bi-arrow-right ms-2"></i></span>
         </div>
     </a>
-</section>
 
-<!-- SECTION 9: FEATURED BRANDS -->
-<section class="ge-section-white ge-reveal-section">
-    <div class="container-xl text-center mb-4">
-        <span class="ge-kicker">CURATED LABELS</span>
-        <h2 class="ge-section-title mt-2">Exceptional Eyewear. <span class="ge-italic-plum">Distinctive Style.</span>
-        </h2>
-        <p class="text-muted small">Curated house edits and seasonal eyewear labels available by enquiry.</p>
-    </div>
-    <div class="ge-marquee-strip bg-transparent border-0">
-        <div class="ge-marquee-track">
-            <?php for ($r = 0; $r < 2; $r++): ?>
-                <?php foreach ($brands as $brand): ?>
-                    <a href="collections.php?brand=<?= urlencode($brand['name']); ?>" class="ge-brand-pill">
-                        <span class="ge-brand-pill-origin"><?= e($brand['origin']); ?></span>
-                        <span class="ge-brand-pill-name"><?= e($brand['name']); ?></span>
-                    </a>
-                <?php endforeach; ?>
-            <?php endfor; ?>
+    <a href="collections.php?gender=kids" class="ge-split-panel">
+        <img src="assets/images/about/kid.jpg"
+            alt="Children's Eyewear Collection" loading="lazy">
+        <span class="ge-split-badge">03 &bull; CHILDREN</span>
+        <div class="ge-split-overlay">
+            <span class="ge-kicker text-gold">PLAYFUL PROTECTION</span>
+            <h2 class="ge-split-title">For <span class="ge-italic-gold">Kids</span></h2>
+            <span class="ge-split-cta">Explore Kids' Edit <i class="bi bi-arrow-right ms-2"></i></span>
         </div>
-    </div>
-</section>
-
-<!-- SECTION 10: WHY CHOOSE GOLDEN EYE -->
-<section class="ge-section-plum ge-reveal-section">
-    <div class="container-xl">
-        <div class="row g-5 align-items-start">
-            <div class="col-lg-5">
-                <span class="ge-kicker text-gold">THE GOLDEN STANDARD</span>
-                <h2 class="ge-section-title mt-2">Crafted Around <span class="ge-italic-gold">Your Gaze.</span></h2>
-                <p class="opacity-75 mt-3">
-                    We combine boutique optical expertise with fashion-forward curation so every frame feels tailored to
-                    your features.
-                </p>
-                <a href="about.php" class="btn ge-btn-outline-gold mt-3">Discover Our Philosophy</a>
-            </div>
-            <div class="col-lg-7">
-                <div class="ge-pillar-row">
-                    <div class="ge-pillar-num">01</div>
-                    <div>
-                        <h3 class="h4 text-white mb-1">Curated Eyewear Collections</h3>
-                        <p class="mb-0 opacity-75">Handpicked sunglasses and optical frames selected for sculptural
-                            balance, material richness, and timeless character.</p>
-                    </div>
-                </div>
-                <div class="ge-pillar-row">
-                    <div class="ge-pillar-num">02</div>
-                    <div>
-                        <h3 class="h4 text-white mb-1">Personalized Style Guidance</h3>
-                        <p class="mb-0 opacity-75">One-on-one consultations matching bridge fit, temple geometry, and
-                            frame color to your bone structure.</p>
-                    </div>
-                </div>
-                <div class="ge-pillar-row">
-                    <div class="ge-pillar-num">03</div>
-                    <div>
-                        <h3 class="h4 text-white mb-1">Attention to Detail</h3>
-                        <p class="mb-0 opacity-75">From custom lens tints and anti-reflective coatings to precision
-                            millimeter adjustments.</p>
-                    </div>
-                </div>
-                <div class="ge-pillar-row border-bottom-0">
-                    <div class="ge-pillar-num">04</div>
-                    <div>
-                        <h3 class="h4 text-white mb-1">Premium Boutique Experience</h3>
-                        <p class="mb-0 opacity-75">Direct concierge enquiries via WhatsApp, phone, or private
-                            appointment—never an impersonal checkout.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SECTION 11: BOUTIQUE EXPERIENCE -->
-<section class="ge-section-lavender ge-reveal-section">
-    <div class="container-xl">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-6 order-lg-2">
-                <div class="ge-about-collage">
-                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1000&q=80"
-                        alt="Golden Eye Boutique Consultation" class="ge-about-photo-main w-100" loading="lazy">
-                    <div class="ge-boutique-float-card">
-                        <span class="ge-kicker text-gold">OPEN DAILY</span>
-                        <p class="mb-1 text-white fw-semibold small"><?= e(BOUTIQUE_HOURS); ?></p>
-                        <span class="small text-lavender">Private fittings available on request</span>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6 order-lg-1">
-                <span class="ge-kicker">PRIVATE APPOINTMENTS</span>
-                <h2 class="ge-section-title mt-2">Experience the <span class="ge-italic-plum">Difference.</span></h2>
-                <p class="text-muted mb-4">
-                    Step into a calm, unhurried optical salon where lighting, mirrors, and curated trays are arranged
-                    around your personal taste. Reserve a private styling session with our optical specialists.
-                </p>
-                <button type="button" class="btn ge-btn-plum ge-magnetic" data-bs-toggle="modal"
-                    data-bs-target="#geEnquiryModal" data-enquiry-context="Book a Boutique Consultation">
-                    Book a Consultation <i class="bi bi-calendar2-check ms-2"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SECTION 12: EDITORIAL GALLERY -->
-<section class="ge-section-ivory ge-reveal-section">
-    <div class="container-xl">
-        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
-            <div>
-                <span class="ge-kicker">LOOKBOOK</span>
-                <h2 class="ge-section-title mt-2 mb-0">Editorial <span class="ge-italic-plum">Gallery.</span></h2>
-            </div>
-            <a href="gallery.php" class="btn ge-btn-outline-plum">View Full Gallery</a>
-        </div>
-
-        <div class="ge-masonry">
-            <?php foreach ($galleryItems as $item): ?>
-                <a href="<?= e($item['image']); ?>" class="ge-masonry-item glightbox" data-gallery="ge-home-gallery"
-                    data-title="<?= e($item['title']); ?>">
-                    <img src="<?= e($item['image']); ?>" alt="<?= e($item['title']); ?>" loading="lazy">
-                    <div class="ge-masonry-caption">
-                        <span class="ge-kicker text-gold"><?= e($item['category']); ?></span>
-                        <h3 class="h5 mb-0 mt-1"><?= e($item['title']); ?></h3>
-                    </div>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
+    </a>
 </section>
 
 <!-- SECTION 13: FREQUENTLY ASKED QUESTIONS -->

@@ -27,6 +27,7 @@
             <option value="all">All</option>
             <option value="men" <?= $filters['gender'] === 'men' ? 'selected' : ''; ?>>Men</option>
             <option value="women" <?= $filters['gender'] === 'women' ? 'selected' : ''; ?>>Women</option>
+            <option value="kids" <?= $filters['gender'] === 'kids' ? 'selected' : ''; ?>>Children</option>
             <option value="unisex" <?= $filters['gender'] === 'unisex' ? 'selected' : ''; ?>>Unisex</option>
         </select>
     </div>

@@ -17,7 +17,7 @@
     --ge-white: #FFFFFF;
 
     --ge-text: #222;
-    --ge-muted: #756D7E;
+    --ge-muted: #333;
     --ge-border: #E5DBE9;
 
     --ge-gradient: linear-gradient(
@@ -57,7 +57,7 @@ body.ge-body {
     font-size: 1.1rem;
     background-color: var(--ge-ivory);
     overflow-x: hidden;
-    line-height: 1.65;
+    line-height: 1.35;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -1042,14 +1042,14 @@ margin-top: -77px;
 
 .ge-about-collage {
     position: relative;
-    min-height: 490px;
+    min-height: 450px;
 }
 
 .ge-about-arch-frame {
     position: relative;
-    width: 78%;
-    height: 430px;
-    border-radius: 210px 210px 20px 20px;
+    width: 92%;
+    height: 505px;
+    border-radius: 20px;
     overflow: hidden;
     border: 2px solid rgba(197, 154, 73, 0.55);
     box-shadow: 0 28px 58px rgba(24, 13, 38, 0.18);
@@ -1080,8 +1080,8 @@ margin-top: -77px;
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 52%;
-    height: 230px;
+    width: 40%;
+    height: 205px;
     object-fit: cover;
     border-radius: 20px;
     border: 4px solid var(--ge-white);
@@ -1091,74 +1091,112 @@ margin-top: -77px;
 }
 
 .ge-about-mini-pill {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 0.9rem;
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(197, 154, 73, 0.38);
-    border-radius: 12px;
-    font-size: 0.84rem;
-    font-weight: 600;
+    gap: 0.65rem;
+    padding: 0.72rem 0.9rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 246, 239, 0.92) 100%);
+    border: 1px solid rgba(197, 154, 73, 0.45);
+    border-left: 3px solid var(--ge-gold);
+    border-radius: 14px;
     color: var(--ge-primary-dark);
-    box-shadow: 0 8px 20px rgba(73, 36, 94, 0.06);
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 10px 24px rgba(73, 36, 94, 0.08);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ge-about-mini-pill strong {
+    font-size: 0.84rem;
+    line-height: 1.25;
+}
+
+.ge-about-mini-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ge-gradient);
+    border: 1px solid rgba(197, 154, 73, 0.55);
+    color: var(--ge-gold-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .ge-about-mini-pill:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: var(--ge-gold);
+    box-shadow: 0 16px 32px rgba(73, 36, 94, 0.16);
+}
+
+.ge-about-mini-pill:hover .ge-about-mini-icon {
+    background: var(--ge-gold-gradient);
+    color: var(--ge-primary-dark);
+    transform: scale(1.08);
 }
 
 /* ==========================================================================
    SECTION 5: FEATURED COLLECTIONS & PRODUCT CARDS
    ========================================================================== */
 .ge-filter-tabs {
-    display: flex;
+    display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: var(--ge-white);
+    border: 1px solid var(--ge-border);
+    border-radius: 50px;
+    box-shadow: 0 8px 24px rgba(24, 13, 38, 0.05);
 }
 
 .ge-tab-btn {
-    background: var(--ge-white);
-    border: 1px solid var(--ge-border);
-    color: var(--ge-text);
-    padding: 0.55rem 1.35rem;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
+    background: transparent;
+    border: none;
+    color: var(--ge-muted);
+    padding: 0.52rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    border-radius: 2px;
+    border-radius: 50px;
     transition: var(--ge-transition);
 }
 
-.ge-tab-btn:hover,
+.ge-tab-btn:hover {
+    color: var(--ge-primary-dark);
+}
+
 .ge-tab-btn.active {
-    background: var(--ge-primary-dark);
-    border-color: var(--ge-gold);
+    background: var(--ge-gradient);
     color: var(--ge-gold-light);
+    box-shadow: 0 6px 16px rgba(73, 36, 94, 0.22);
 }
 
 .ge-product-card {
     background: var(--ge-white);
-    border: 1px solid var(--ge-border);
-    border-radius: 4px;
+    border: 1px solid rgba(229, 219, 233, 0.9);
+    border-radius: 18px;
     overflow: hidden;
-    transition: var(--ge-transition);
+    box-shadow: 0 10px 28px rgba(24, 13, 38, 0.05);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     height: 100%;
     display: flex;
     flex-direction: column;
 }
 
 .ge-product-card:hover {
+    transform: translateY(-6px);
     border-color: var(--ge-gold);
-    box-shadow: 0 20px 44px rgba(24, 13, 38, 0.1);
+    box-shadow: 0 24px 48px rgba(73, 36, 94, 0.14);
 }
 
 .ge-product-media {
     position: relative;
     aspect-ratio: 4 / 3;
+    margin: 10px 10px 0;
+    border-radius: 13px;
     background: var(--ge-ivory);
     overflow: hidden;
 }
@@ -1194,54 +1232,41 @@ margin-top: -77px;
 
 .ge-product-badge {
     position: absolute;
-    top: 0.85rem;
-    left: 0.85rem;
-    background: rgba(24, 13, 38, 0.82);
+    top: 0.7rem;
+    left: 0.7rem;
+    background: rgba(24, 13, 38, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 217, 142, 0.4);
     color: var(--ge-gold-light);
-    font-size: 0.68rem;
+    font-size: 0.65rem;
+    font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    padding: 0.3rem 0.65rem;
-    border-radius: 2px;
-}
-
-.ge-product-hover-actions {
-    position: absolute;
-    left: 0.85rem;
-    right: 0.85rem;
-    bottom: 0.85rem;
-    display: flex;
-    gap: 0.5rem;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: var(--ge-transition);
-}
-
-.ge-product-card:hover .ge-product-hover-actions,
-.ge-product-card:focus-within .ge-product-hover-actions {
-    opacity: 1;
-    transform: translateY(0);
+    padding: 0.28rem 0.75rem;
+    border-radius: 50px;
 }
 
 .ge-card-btn-outline,
 .ge-card-btn-gold {
     flex: 1;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.55rem 0.65rem;
-    border-radius: 2px;
+    padding: 0.54rem 0.65rem;
+    border-radius: 50px;
+    transition: var(--ge-transition);
 }
 
 .ge-card-btn-outline {
-    background: rgba(255, 255, 255, 0.94);
+    background: var(--ge-ivory);
     color: var(--ge-primary-dark);
     border: 1px solid var(--ge-border);
 }
 
 .ge-card-btn-outline:hover {
     background: var(--ge-primary-dark);
+    border-color: var(--ge-primary-dark);
     color: var(--ge-white);
 }
 
@@ -1249,6 +1274,11 @@ margin-top: -77px;
     background: var(--ge-gold-gradient);
     color: var(--ge-primary-dark);
     border: none;
+}
+
+.ge-card-btn-gold:hover {
+    box-shadow: 0 8px 18px rgba(197, 154, 73, 0.35);
+    transform: translateY(-1px);
 }
 
 .ge-product-body {
@@ -1305,96 +1335,342 @@ margin-top: -77px;
 }
 
 /* ==========================================================================
-   SECTION 6: STATEMENT FASHION BANNER
+   SECTION 6: DESIGNER BRAND CAMPAIGN MOSAIC
    ========================================================================== */
-.ge-statement-banner {
-    position: relative;
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+.ge-brand-mosaic-section {
     background: var(--ge-primary-dark);
-    color: var(--ge-white);
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
 }
 
-.ge-statement-bg {
-    position: absolute;
-    inset: -8% 0;
-    background-size: cover;
-    background-position: center;
-    filter: brightness(0.42);
-}
-
-.ge-statement-overlay {
+.ge-brand-mosaic-bg {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(24,13,38,0.9) 0%, rgba(73,36,94,0.58) 55%, rgba(24,13,38,0.85) 100%);
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.26) saturate(1.15);
+    transform: scale(1.04);
+    z-index: 0;
+}
+
+.ge-brand-mosaic-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 45%, rgba(73, 36, 94, 0.72) 0%, rgba(24, 13, 38, 0.92) 72%, #180D26 100%);
+    z-index: 1;
+}
+
+.ge-brand-mosaic-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
+    grid-auto-rows: 245px;
+    gap: 0.85rem;
+}
+
+.ge-mosaic-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    display: block;
+    text-decoration: none;
+    color: var(--ge-white);
+    border: 1px solid rgba(197, 154, 73, 0.32);
+    background: #12081E;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ge-mosaic-feature {
+    grid-row: span 2;
+}
+
+.ge-mosaic-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.ge-mosaic-tile:hover {
+    border-color: var(--ge-gold-light);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    z-index: 2;
+}
+
+.ge-mosaic-tile:hover img {
+    transform: scale(1.07);
+    filter: brightness(0.92);
+}
+
+.ge-mosaic-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(180deg, rgba(24, 13, 38, 0.08) 25%, rgba(24, 13, 38, 0.88) 100%);
+    transition: background 0.35s ease;
+}
+
+.ge-mosaic-tile:hover .ge-mosaic-overlay {
+    background: linear-gradient(180deg, rgba(24, 13, 38, 0.14) 20%, rgba(73, 36, 94, 0.78) 65%, rgba(24, 13, 38, 0.94) 100%);
+}
+
+.ge-mosaic-badge {
+    align-self: flex-start;
+    padding: 0.28rem 0.75rem;
+    border-radius: 50px;
+    background: rgba(24, 13, 38, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 217, 142, 0.5);
+    color: var(--ge-gold-light);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.ge-mosaic-feature-title {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.35rem;
+}
+
+.ge-mosaic-sub {
+    font-size: 0.92rem;
+    color: rgba(250, 246, 239, 0.82);
+    max-width: 320px;
+}
+
+.ge-mosaic-cta {
+    display: inline-block;
+    padding: 0.48rem 1.1rem;
+    border-radius: 50px;
+    background: var(--ge-gold-gradient);
+    color: var(--ge-primary-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ge-mosaic-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--ge-gold-light);
+    text-transform: uppercase;
+}
+
+.ge-mosaic-title {
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin: 0.15rem 0 0;
+    color: var(--ge-white);
 }
 
 /* ==========================================================================
    SECTION 7: EXPLORE BY FRAME SHAPE
    ========================================================================== */
+.ge-shapes-slider-wrap {
+    padding: 0 1.5rem;
+}
+
+.ge-shape-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: var(--ge-primary-dark);
+    border: 1.5px solid var(--ge-gold);
+    color: var(--ge-gold-light);
+    box-shadow: 0 10px 26px rgba(24, 13, 38, 0.25);
+}
+
+.ge-shape-prev {
+    left: 0;
+}
+
+.ge-shape-next {
+    right: 0;
+}
+
+.ge-shapes-swiper {
+    padding: 14px 6px 20px;
+}
+
+.ge-shapes-swiper .swiper-slide {
+    height: auto;
+}
+
 .ge-shape-card {
-    display: block;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-decoration: none;
-    background: var(--ge-ivory);
-    border: 1px solid var(--ge-border);
-    padding: 2rem 1.35rem;
+    background: #FFFFFF;
+    border: 2px solid var(--ge-gold);
+    padding: 2rem 1.25rem 1.6rem;
     text-align: center;
-    border-radius: 4px;
-    color: var(--ge-text);
-    transition: var(--ge-transition);
+    border-radius: 24px;
+    color: var(--ge-primary-dark);
+    box-shadow: 0 16px 36px rgba(24, 13, 38, 0.08);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.ge-shape-plum {
+    border-color: var(--ge-primary-light);
+    background: linear-gradient(180deg, #FAF4FD 0%, #F4E9FA 100%);
+}
+
+.ge-shape-num {
+    position: absolute;
+    top: 0.9rem;
+    right: 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ge-gold-dark);
+}
+
+.ge-shape-plum .ge-shape-num {
+    color: var(--ge-primary);
 }
 
 .ge-shape-card:hover {
-    background: var(--ge-primary-dark);
-    border-color: var(--ge-gold);
-    color: var(--ge-white);
-    transform: translateY(-6px);
+    transform: translateY(-8px);
+    box-shadow: 0 26px 52px rgba(73, 36, 94, 0.18);
 }
 
-.ge-shape-card img {
-    width: 118px;
-    height: 46px;
-    margin-bottom: 1rem;
+.ge-shape-stage {
+    width: 150px;
+    height: 82px;
+    border-radius: 999px;
+    background: var(--ge-ivory);
+    border: 1.5px solid rgba(197, 154, 73, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    margin-bottom: 1.15rem;
+    box-shadow: inset 0 2px 6px rgba(24, 13, 38, 0.04);
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.ge-shape-plum .ge-shape-stage {
+    background: #FFFFFF;
+    border-color: rgba(117, 67, 145, 0.35);
+}
+
+.ge-shape-stage img {
+    max-width: 118px;
+    max-height: 54px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
     transition: transform 0.4s ease;
 }
 
-.ge-shape-card:hover img {
+.ge-shape-card:hover .ge-shape-stage {
+    transform: scale(1.05);
+}
+
+.ge-shape-card:hover .ge-shape-stage img {
     transform: scale(1.08);
 }
 
 .ge-shape-name {
     font-family: var(--ge-font-heading);
-    font-size: 1.25rem;
-    margin-bottom: 0.25rem;
+    font-size: 1.40rem;
+    font-weight: 600;
+    color: var(--ge-primary-dark);
+    margin-bottom: 0.3rem;
 }
 
 .ge-shape-desc {
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: var(--ge-muted);
+    min-height: 2.5em;
 }
 
-.ge-shape-card:hover .ge-shape-desc {
-    color: var(--ge-lavender);
+.ge-shape-pill {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.38rem 1.05rem;
+    border-radius: 50px;
+    background: var(--ge-gold);
+    border: none;
+    color: #FFFFFF;
+    transition: var(--ge-transition);
+}
+
+.ge-shape-plum .ge-shape-pill {
+    background: var(--ge-primary);
+}
+
+.ge-shape-card:hover .ge-shape-pill {
+    transform: scale(1.06);
+    box-shadow: 0 8px 20px rgba(73, 36, 94, 0.22);
 }
 
 /* ==========================================================================
-   SECTION 8: MEN & WOMEN SPLIT-SCREEN EDITORIAL
+   SECTION 8: FULL-WIDTH INTERACTIVE EDITORIAL TRIPTYCH
    ========================================================================== */
 .ge-split-gender {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    width: 100%;
+    gap: 0;
+    background: var(--ge-primary-dark);
+    overflow: hidden;
 }
 
 .ge-split-panel {
     position: relative;
-    min-height: 540px;
+    flex: 1 1 0%;
+    min-height: 410px;
+    border-radius: 0;
+    border: 0;
+    border-right: 1px solid rgba(197, 154, 73, 0.45);
     overflow: hidden;
     display: flex;
     align-items: flex-end;
     text-decoration: none;
     color: var(--ge-white);
+    transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ge-split-panel::after {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border: 1px solid rgba(243, 217, 142, 0.22);
+    pointer-events: none;
+    z-index: 2;
+    transition: border-color 0.4s ease, inset 0.4s ease;
+}
+
+.ge-split-panel:hover::after {
+    border-color: rgba(243, 217, 142, 0.68);
+    inset: 10px;
+}
+
+.ge-split-panel:last-child {
+    border-right: none;
+}
+
+.ge-split-panel:hover {
+    flex: 1.42 1 0%;
 }
 
 .ge-split-panel img {
@@ -1403,24 +1679,65 @@ margin-top: -77px;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    object-position: center 18%;
+    filter: brightness(0.88);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 
 .ge-split-panel:hover img {
     transform: scale(1.06);
+    filter: brightness(1);
+}
+
+.ge-split-badge {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 3;
+    padding: 0.3rem 0.85rem;
+    border-radius: 50px;
+    background: rgba(24, 13, 38, 0.78);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 217, 142, 0.5);
+    color: var(--ge-gold-light);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
 
 .ge-split-overlay {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
-    padding: 3.5rem;
-    background: linear-gradient(180deg, rgba(24,13,38,0) 0%, rgba(24,13,38,0.88) 100%);
+    padding: 2rem 2rem 1.85rem;
+    background: linear-gradient(180deg, rgba(24,13,38,0) 0%, rgba(24,13,38,0.68) 45%, rgba(24,13,38,0.95) 100%);
 }
 
 .ge-split-title {
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-    margin: 0.25rem 0 0.75rem;
+    font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+    margin: 0.15rem 0 0.75rem;
+}
+
+.ge-split-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1.1rem;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(243, 217, 142, 0.55);
+    color: var(--ge-gold-light);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: var(--ge-transition);
+}
+
+.ge-split-panel:hover .ge-split-cta {
+    background: var(--ge-gold-gradient);
+    border-color: var(--ge-gold);
+    color: var(--ge-primary-dark);
 }
 
 /* ==========================================================================
@@ -1924,4 +2241,57 @@ margin-top: -77px;
 .ge-pillar-row:hover {
     background: rgba(255, 255, 255, 0.05);
     padding-left: 1.25rem;
+}
+
+/* Designer Brand Showcase Cards (Section 9) */
+.ge-brand-card {
+    display: block;
+    text-decoration: none;
+    background: var(--ge-ivory);
+    border: 1px solid var(--ge-border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    height: 100%;
+    color: var(--ge-primary-dark);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ge-brand-card:hover {
+    transform: translateY(-6px);
+    background: var(--ge-white);
+    border-color: var(--ge-gold);
+    box-shadow: 0 20px 44px rgba(73, 36, 94, 0.14);
+}
+
+.ge-brand-card-name {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ge-primary-dark);
+    margin: 0.25rem 0 0.4rem;
+}
+
+.ge-brand-card-desc {
+    font-size: 0.9rem;
+    color: var(--ge-muted);
+}
+
+.ge-brand-card-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--ge-border);
+    background: var(--ge-white);
+    color: var(--ge-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--ge-transition);
+}
+
+.ge-brand-card:hover .ge-brand-card-arrow {
+    background: var(--ge-primary-dark);
+    border-color: var(--ge-gold);
+    color: var(--ge-gold-light);
+    transform: rotate(45deg);
 }

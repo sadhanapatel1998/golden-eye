@@ -1,6 +1,6 @@
 <?php
-$pageTitle = "About Us | Golden Eye";
-$metaDescription = "Discover the Golden Eye story—a signature eyewear boutique combining luxury fashion curation with personalized optical styling.";
+$pageTitle = "About Us | Golden Eye — Sector 67, Gurugram";
+$metaDescription = "Golden Eye is Gurugram's trusted sunglasses and eyewear store at M3M Urbana Premium, Sector 67 since 2019, offering authentic designer brands and FREE eye tests.";
 $activePage = "about";
 
 ob_start();
@@ -17,7 +17,7 @@ ob_start();
             </ol>
         </nav>
         <h1 class="display-4 fw-bold mb-2">About <span class="ge-italic-gold">Golden Eye</span></h1>
-        <p class="lead opacity-75 mb-0" style="max-width: 620px;">A signature eyewear boutique dedicated to expressive silhouettes, optical precision, and unhurried personal styling.</p>
+        <p class="lead opacity-75 mb-0" style="max-width: 660px;">Gurugram's trusted sunglasses and eyewear store at M3M Urbana Premium, Sector 67 since 2019.</p>
     </div>
 </section>
 
@@ -25,17 +25,17 @@ ob_start();
     <div class="container-xl">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
-                <span class="ge-kicker">OUR PHILOSOPHY</span>
-                <h2 class="ge-section-title mt-2">Framing Confidence, <span class="ge-italic-plum">Not Just Vision.</span></h2>
+                <span class="ge-kicker">SERVING SECTOR 67 SINCE 2019</span>
+                <h2 class="ge-section-title mt-2">Authentic Eyewear &amp; <span class="ge-italic-plum">Personalized Eye Care.</span></h2>
                 <div class="ge-gold-rule mb-4"></div>
                 <p class="text-dark">
-                    Golden Eye was envisioned as an alternative to hurried, impersonal optical retail. We treat eyewear as wearable sculpture—balancing facial harmony, material warmth, and precision lens engineering.
+                    Golden Eye is Gurugram's trusted sunglasses and eyewear store, proudly serving Sector 67 since 2019 from M3M Urbana Premium. We bring together an exclusive collection of designer sunglasses and premium optical frames from Tom Ford, Gucci, Prada, Versace, Ray-Ban, Oakley, and more.
                 </p>
                 <p class="text-muted mb-4">
-                    Whether you are seeking a dramatic acetate cat-eye for sunlit travel, featherlight Japanese titanium for daily clarity, or breathable contact lenses, our boutique team guides you by private enquiry and appointment.
+                    As a complete eyewear shop in Gurugram, we also offer advanced prescription lenses, comfortable contact lenses, and the latest fashion frames under one roof&mdash;along with a FREE eye test by our expert, certified optometrist.
                 </p>
-                <button type="button" class="btn ge-btn-plum" data-bs-toggle="modal" data-bs-target="#geEnquiryModal" data-enquiry-context="About Page Consultation">
-                    Book a Boutique Visit
+                <button type="button" class="btn ge-btn-plum" data-bs-toggle="modal" data-bs-target="#geEnquiryModal" data-enquiry-context="Book Free Eye Test - Sector 67">
+                    Book Your FREE Eye Test
                 </button>
             </div>
             <div class="col-lg-6">

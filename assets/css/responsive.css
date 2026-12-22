@@ -49,6 +49,16 @@
     top: 38%;
   }
 
+  .ge-brand-mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+
+  .ge-mosaic-feature {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
   .ge-capsule-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem 1.15rem;
@@ -59,11 +69,19 @@
   }
 
   .ge-split-gender {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .ge-split-panel {
-    min-height: 380px;
+    flex: none;
+    width: 100%;
+    min-height: 290px;
+    border-right: none;
+    border-bottom: 1px solid rgba(197, 154, 73, 0.45);
+  }
+
+  .ge-split-panel:hover {
+    flex: none;
   }
 
   .ge-about-collage {
@@ -100,6 +118,16 @@
 
   .ge-logo-img {
     height: 40px;
+  }
+
+  .ge-brand-mosaic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+
+  .ge-mosaic-feature {
+    grid-column: span 2;
+    grid-row: span 1;
   }
 
   .ge-capsule-grid {
