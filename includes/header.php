@@ -78,9 +78,9 @@ $ogImage = $ogImage ?? 'https://images.unsplash.com/photo-1531853867013-ae14926d
 <header id="geMainHeader" class="ge-header sticky-top">
     <div class="container-xl">
         <div class="ge-header-inner d-flex align-items-center justify-content-between">
-            <!-- Logo inside Dark Plum Box -->
+            <!-- Brand Logo (Blended into Midnight Plum Header) -->
             <a href="index.php" class="ge-logo-box" aria-label="Golden Eye Home">
-                <img src="assets/images/logo/golden-eye-logo.png" alt="Golden Eye Logo" class="ge-logo-img" width="210" height="48">
+                <img src="assets/images/logo/golden-eye-logo.png" alt="Golden Eye Logo" class="ge-logo-img" width="190" height="54">
             </a>
 
             <!-- Desktop Navigation -->
@@ -228,9 +228,9 @@ $ogImage = $ogImage ?? 'https://images.unsplash.com/photo-1531853867013-ae14926d
     <div class="collapse ge-search-drawer" id="geHeaderSearchBar">
         <div class="container-xl py-3">
             <form action="collections.php" method="get" class="ge-search-form d-flex align-items-center gap-2">
-                <i class="bi bi-search text-muted"></i>
+                <i class="bi bi-search text-gold"></i>
                 <input type="search" name="q" class="form-control ge-search-input" placeholder="Search by frame name, shape (aviator, cat eye), material, or code..." aria-label="Search eyewear catalogue">
-                <button type="submit" class="btn ge-btn-plum">Search</button>
+                <button type="submit" class="btn ge-btn-gold">Search</button>
             </form>
         </div>
     </div>

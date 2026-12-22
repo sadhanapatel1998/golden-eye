@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="wfFrame" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17121E"/>
+      <stop offset="55%" stop-color="#30213F"/>
+      <stop offset="100%" stop-color="#120C18"/>
+    </linearGradient>
+    <linearGradient id="wfLens" x1="0" y1="18" x2="0" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14161D" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#2D2338" stop-opacity="0.62"/>
+    </linearGradient>
+  </defs>
+  <!-- Bold Wayfarer Frames + Solid Bridge -->
+  <path d="M22 20 L108 24 L100 68 C96 75, 42 75, 34 65 Z" fill="url(#wfLens)" stroke="url(#wfFrame)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M238 20 L152 24 L160 68 C164 75, 218 75, 226 65 Z" fill="url(#wfLens)" stroke="url(#wfFrame)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M104 27 Q130 23 156 27" stroke="url(#wfFrame)" stroke-width="8.5" stroke-linecap="round"/>
+  <!-- Gold Rivets -->
+  <rect x="26" y="23" width="6" height="2.6" rx="1" fill="#F3D98E"/>
+  <rect x="228" y="23" width="6" height="2.6" rx="1" fill="#F3D98E"/>
+  <!-- Specular Sheen -->
+  <path d="M32 28 L68 29 L46 64 L36 60 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+  <path d="M160 28 L196 29 L174 64 L164 60 Z" fill="#FFFFFF" fill-opacity="0.22"/>
+</svg>

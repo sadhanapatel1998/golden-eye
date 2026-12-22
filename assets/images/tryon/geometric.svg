@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="gmGold" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9C7331"/>
+      <stop offset="50%" stop-color="#F3D98E"/>
+      <stop offset="100%" stop-color="#C59A49"/>
+    </linearGradient>
+    <linearGradient id="gmLens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#754391" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#F3D98E" stop-opacity="0.14"/>
+    </linearGradient>
+  </defs>
+  <polygon points="40,18 96,18 114,48 96,78 40,78 22,48" fill="url(#gmLens)" stroke="url(#gmGold)" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="164,18 220,18 238,48 220,78 164,78 146,48" fill="url(#gmLens)" stroke="url(#gmGold)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112 43 L148 43" stroke="url(#gmGold)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M44 24 L74 24 L46 66 L32 48 Z" fill="#FFFFFF" fill-opacity="0.25"/>
+  <path d="M168 24 L198 24 L170 66 L156 48 Z" fill="#FFFFFF" fill-opacity="0.25"/>
+  <rect x="14" y="45" width="9" height="4.5" rx="2" fill="url(#gmGold)"/>
+  <rect x="237" y="45" width="9" height="4.5" rx="2" fill="url(#gmGold)"/>
+</svg>

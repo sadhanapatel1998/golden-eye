@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="avGold" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9C7331"/>
+      <stop offset="45%" stop-color="#F3D98E"/>
+      <stop offset="100%" stop-color="#B98B3D"/>
+    </linearGradient>
+    <linearGradient id="avLens" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A173B" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#8A6024" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#E9C77B" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="avSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.36"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Lenses -->
+  <path d="M22 25 C40 19, 88 19, 108 27 C115 35, 111 72, 77 77 C44 82, 16 58, 22 25 Z" fill="url(#avLens)"/>
+  <path d="M238 25 C220 19, 172 19, 152 27 C145 35, 149 72, 183 77 C216 82, 244 58, 238 25 Z" fill="url(#avLens)"/>
+  <!-- Glass Reflection -->
+  <path d="M30 28 C44 23, 66 23, 76 26 L42 66 C28 56, 24 40, 30 28 Z" fill="url(#avSheen)"/>
+  <path d="M160 28 C174 23, 196 23, 206 26 L172 66 C158 56, 154 40, 160 28 Z" fill="url(#avSheen)"/>
+  <!-- Double Bridge & Nose Pads -->
+  <path d="M92 22 L168 22" stroke="url(#avGold)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M108 32 C120 26, 140 26, 152 32" stroke="url(#avGold)" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="115" cy="40" rx="3" ry="5.5" fill="#F3D98E" fill-opacity="0.65"/>
+  <ellipse cx="145" cy="40" rx="3" ry="5.5" fill="#F3D98E" fill-opacity="0.65"/>
+  <!-- Gold Frame Rims -->
+  <path d="M22 25 C40 19, 88 19, 108 27 C115 35, 111 72, 77 77 C44 82, 16 58, 22 25 Z" stroke="url(#avGold)" stroke-width="3.6"/>
+  <path d="M238 25 C220 19, 172 19, 152 27 C145 35, 149 72, 183 77 C216 82, 244 58, 238 25 Z" stroke="url(#avGold)" stroke-width="3.6"/>
+  <!-- Compact Hinges -->
+  <rect x="13" y="24" width="10" height="4.5" rx="2" fill="url(#avGold)"/>
+  <rect x="237" y="24" width="10" height="4.5" rx="2" fill="url(#avGold)"/>
+</svg>

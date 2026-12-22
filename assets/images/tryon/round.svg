@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="rdGold" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9C7331"/>
+      <stop offset="50%" stop-color="#F3D98E"/>
+      <stop offset="100%" stop-color="#C59A49"/>
+    </linearGradient>
+    <radialGradient id="rdLens" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E8D0F0" stop-opacity="0.14"/>
+    </radialGradient>
+  </defs>
+  <!-- Clear Optical Lenses with Anti-Reflective Sheen -->
+  <circle cx="72" cy="48" r="34" fill="url(#rdLens)" stroke="url(#rdGold)" stroke-width="3.2"/>
+  <circle cx="188" cy="48" r="34" fill="url(#rdLens)" stroke="url(#rdGold)" stroke-width="3.2"/>
+  <!-- Keyhole Bridge -->
+  <path d="M106 44 C118 35, 142 35, 154 44" stroke="url(#rdGold)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Subtle Anti-Reflective Glass Reflection -->
+  <path d="M48 34 C56 23, 72 20, 82 23 L54 58 C46 50, 44 42, 48 34 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+  <path d="M164 34 C172 23, 188 20, 198 23 L170 58 C162 50, 160 42, 164 34 Z" fill="#FFFFFF" fill-opacity="0.12"/>
+  <!-- Endpieces -->
+  <rect x="30" y="42" width="9" height="4.5" rx="2" fill="url(#rdGold)"/>
+  <rect x="221" y="42" width="9" height="4.5" rx="2" fill="url(#rdGold)"/>
+</svg>

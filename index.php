@@ -12,71 +12,167 @@ $featuredProducts = array_values(array_filter($products, static fn($p) => !empty
 ob_start();
 ?>
 
-<!-- SECTION 1: CINEMATIC HERO SLIDER -->
-<section class="ge-hero" aria-label="Featured Campaigns">
-    <div class="swiper ge-hero-swiper" id="geHeroSwiper">
-        <div class="swiper-wrapper">
-            <?php foreach ($heroSlides as $idx => $slide): ?>
-                <div class="swiper-slide ge-hero-slide">
-                    <div class="ge-hero-bg-media">
-                        <img src="<?= e($slide['image']); ?>" alt="<?= e(strip_tags($slide['title'])); ?>">
-                    </div>
-                    <div class="ge-hero-plum-glow" aria-hidden="true"></div>
-                    <div class="ge-hero-bg-word" aria-hidden="true"><?= e($slide['bg_word']); ?></div>
+<!-- SECTION 1: INTERACTIVE MODEL TRY-ON HERO -->
+<?php
+$tryOnFrames = [
+    [
+        'id' => 'ge-001',
+        'slug' => 'classic-aviator',
+        'name' => 'Classic Aviator',
+        'shape' => 'Aviator',
+        'svg' => 'assets/images/tryon/aviator.svg',
+        'img' => 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'THE ART OF SEEING DIFFERENTLY',
+        'headline' => 'Vision Meets <span class="ge-italic-gold">Signature</span> Style.',
+        'tagline' => 'Iconic double-bridge geometry sculpted for effortless confidence.',
+    ],
+    [
+        'id' => 'ge-002',
+        'slug' => 'sovereign-cat-eye',
+        'name' => 'Sovereign Cat Eye',
+        'shape' => 'Cat Eye',
+        'svg' => 'assets/images/tryon/cat-eye.svg',
+        'img' => 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'COUTURE SILHOUETTE',
+        'headline' => 'Sculpted for <span class="ge-italic-gold">Effortless</span> Poise.',
+        'tagline' => 'Upswept acetate lines that frame your gaze with runway drama.',
+    ],
+    [
+        'id' => 'ge-003',
+        'slug' => 'verona-round-optical',
+        'name' => 'Verona Round',
+        'shape' => 'Round',
+        'svg' => 'assets/images/tryon/round.svg',
+        'img' => 'https://images.unsplash.com/photo-1626226147500-5728057feb67?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'ARCHITECTURAL CLARITY',
+        'headline' => 'Beyond <span class="ge-italic-gold">Ordinary</span> Vision.',
+        'tagline' => 'Featherlight Japanese titanium balanced for timeless everyday intellect.',
+    ],
+    [
+        'id' => 'ge-004',
+        'slug' => 'monarch-wayfarer',
+        'name' => 'Monarch Wayfarer',
+        'shape' => 'Wayfarer',
+        'svg' => 'assets/images/tryon/wayfarer.svg',
+        'img' => 'https://images.unsplash.com/photo-1547194444-a435dc9fc2aa?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'MADE TO MAKE A STATEMENT',
+        'headline' => 'Bold Lines. <span class="ge-italic-gold">Timeless</span> Presence.',
+        'tagline' => 'Defined browline proportions engineered for commanding modern style.',
+    ],
+    [
+        'id' => 'ge-006',
+        'slug' => 'lumiere-oversized-sun',
+        'name' => 'Lumière Oversized',
+        'shape' => 'Oversized',
+        'svg' => 'assets/images/tryon/oversized.svg',
+        'img' => 'https://images.unsplash.com/photo-1531853867013-ae14926dd6ea?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'SEE THE WORLD DIFFERENTLY',
+        'headline' => 'A New Perspective on <span class="ge-italic-gold">Luxury</span>.',
+        'tagline' => 'Sweeping proportions and jewel-toned gradients crafted to turn heads.',
+    ],
+    [
+        'id' => 'ge-007',
+        'slug' => 'celeste-geometric-gold',
+        'name' => 'Celeste Geometric',
+        'shape' => 'Geometric',
+        'svg' => 'assets/images/tryon/geometric.svg',
+        'img' => 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80',
+        'kicker' => 'AVANT-GARDE CRAFT',
+        'headline' => 'Faceted Light. <span class="ge-italic-gold">Pure</span> Distinction.',
+        'tagline' => 'Hexagonal goldwire edges that catch ambient light like fine jewelry.',
+    ],
+];
+$firstFrame = $tryOnFrames[0];
+?>
+<section class="ge-hero ge-tryon-hero" aria-label="Interactive Eyewear Try-On Hero">
+    <div class="ge-hero-plum-glow" aria-hidden="true"></div>
+    <div class="ge-hero-bg-word" aria-hidden="true">GOLDEN EYE</div>
 
-                    <div class="container-xl">
-                        <div class="row align-items-center g-4">
-                            <div class="col-lg-7 ge-hero-content">
-                                <span class="ge-kicker text-gold ge-hero-anim"><?= e($slide['kicker']); ?></span>
-                                <h1 class="ge-hero-title ge-hero-anim"><?= $slide['title']; ?></h1>
-                                <p class="ge-hero-subtitle ge-hero-anim"><?= e($slide['subtitle']); ?></p>
-                                <div class="d-flex flex-wrap gap-3 ge-hero-anim">
-                                    <a href="<?= e($slide['cta_url']); ?>" class="btn ge-btn-gold ge-magnetic">
-                                        <?= e($slide['cta_text']); ?> <i class="bi bi-arrow-right ms-2"></i>
-                                    </a>
-                                    <button type="button" class="btn ge-btn-outline-gold" data-bs-toggle="modal" data-bs-target="#geEnquiryModal" data-enquiry-context="Hero Campaign Enquiry">
-                                        Book Consultation
+    <div class="container-xl position-relative z-2 py-5">
+        <div class="row align-items-center g-5">
+            <!-- Left: Dynamic Tagline + Interactive Glasses Slider -->
+            <div class="col-lg-7 ge-hero-content">
+                <span class="ge-kicker text-gold ge-hero-anim" id="geHeroTaglineKicker"><?= e($firstFrame['kicker']); ?></span>
+                <h1 class="ge-hero-title ge-hero-anim" id="geHeroTaglineTitle"><?= $firstFrame['headline']; ?></h1>
+                <p class="ge-hero-subtitle ge-hero-anim" id="geHeroTaglineSub"><?= e($firstFrame['tagline']); ?></p>
+
+                <div class="d-flex flex-wrap gap-3 mb-4 ge-hero-anim">
+                    <a href="collections.php" class="btn ge-btn-gold ge-magnetic">
+                        Explore Collections <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <button type="button"
+                            class="btn ge-btn-outline-gold ge-enquiry-btn"
+                            id="geTryOnEnquireBtn"
+                            data-product-id="<?= e($firstFrame['id']); ?>"
+                            data-product-name="<?= e($firstFrame['name']); ?>"
+                            data-product-brand="Signature Collection"
+                            data-product-image="<?= e($firstFrame['img']); ?>"
+                            data-bs-toggle="modal"
+                            data-bs-target="#geEnquiryModal">
+                        Enquire This Frame
+                    </button>
+                </div>
+
+                <!-- Interactive Glasses Selector Slider -->
+                <div class="ge-tryon-slider-wrap ge-hero-anim">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="small text-gold fw-semibold text-uppercase" style="letter-spacing: 0.14em;">
+                            <i class="bi bi-magic me-1"></i> Hover or Tap Any Frame to Try On Model
+                        </span>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="ge-tryon-nav-btn ge-tryon-prev" aria-label="Previous frame"><i class="bi bi-chevron-left"></i></button>
+                            <button type="button" class="ge-tryon-nav-btn ge-tryon-next" aria-label="Next frame"><i class="bi bi-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="swiper ge-tryon-swiper" id="geTryOnSwiper">
+                        <div class="swiper-wrapper">
+                            <?php foreach ($tryOnFrames as $idx => $frame): ?>
+                                <div class="swiper-slide">
+                                    <button type="button"
+                                            class="ge-tryon-card <?= $idx === 0 ? 'active' : ''; ?>"
+                                            data-frame-id="<?= e($frame['id']); ?>"
+                                            data-frame-slug="<?= e($frame['slug']); ?>"
+                                            data-frame-name="<?= e($frame['name']); ?>"
+                                            data-frame-shape="<?= e($frame['shape']); ?>"
+                                            data-frame-svg="<?= e($frame['svg']); ?>"
+                                            data-frame-img="<?= e($frame['img']); ?>"
+                                            data-frame-kicker="<?= e($frame['kicker']); ?>"
+                                            data-frame-headline="<?= e($frame['headline']); ?>"
+                                            data-frame-tagline="<?= e($frame['tagline']); ?>">
+                                        <div class="ge-tryon-card-svg">
+                                            <img src="<?= e($frame['svg']); ?>" alt="<?= e($frame['name']); ?>">
+                                        </div>
+                                        <span class="ge-tryon-card-name"><?= e($frame['name']); ?></span>
+                                        <span class="ge-tryon-card-shape"><?= e($frame['shape']); ?></span>
                                     </button>
                                 </div>
-                                <div class="ge-hero-highlights d-flex flex-wrap gap-3 mt-4 pt-2 ge-hero-anim">
-                                    <span class="ge-hero-chip"><i class="bi bi-shield-check me-1"></i> UV400 &amp; Polarized</span>
-                                    <span class="ge-hero-chip"><i class="bi bi-gem me-1"></i> Bespoke Styling</span>
-                                    <span class="ge-hero-chip"><i class="bi bi-whatsapp me-1"></i> Direct Concierge</span>
-                                </div>
-                            </div>
-                            <div class="col-lg-5 ge-hero-visual-col">
-                                <div class="ge-hero-mask-frame ge-parallax-mouse" data-depth="18">
-                                    <img src="<?= e($slide['image']); ?>" alt="Luxury Eyewear Editorial">
-                                </div>
-                                <div class="ge-hero-floating-eyewear ge-float-anim ge-parallax-mouse" data-depth="30">
-                                    <img src="<?= e($slide['float_image']); ?>" alt="Featured Frame Silhouette">
-                                    <div class="d-flex justify-content-between align-items-center mt-2 px-1">
-                                        <span class="small text-gold">SIGNATURE EDIT</span>
-                                        <i class="bi bi-stars text-gold"></i>
-                                    </div>
-                                </div>
-                            </div>
+                            <?php endforeach; ?>
                         </div>
                     </div>
                 </div>
-            <?php endforeach; ?>
-        </div>
-    </div>
-
-    <div class="ge-hero-controls">
-        <div class="container-xl d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-3">
-                <button type="button" class="ge-hero-nav-btn ge-hero-prev" aria-label="Previous campaign slide">
-                    <i class="bi bi-arrow-left"></i>
-                </button>
-                <button type="button" class="ge-hero-nav-btn ge-hero-next" aria-label="Next campaign slide">
-                    <i class="bi bi-arrow-right"></i>
-                </button>
             </div>
-            <div class="d-flex align-items-center gap-3">
-                <span class="small text-gold" id="geHeroCounter">01 / 03</span>
-                <div class="ge-hero-progress" aria-hidden="true">
-                    <div class="ge-hero-progress-bar" id="geHeroProgressBar"></div>
+
+            <!-- Right: Model Face Stage with Live Eyewear Overlay -->
+            <div class="col-lg-5 ge-hero-visual-col">
+                <div class="ge-tryon-stage ge-parallax-mouse" data-depth="14">
+                    <div class="ge-tryon-model-frame">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Golden Eye Model Virtual Try-On" class="ge-tryon-model-img">
+                        <!-- Live Glasses Overlay on Model's Eyes -->
+                        <div class="ge-tryon-glasses-overlay" id="geTryOnOverlayWrap">
+                            <img src="<?= e($firstFrame['svg']); ?>" alt="<?= e($firstFrame['name']); ?> on model" id="geTryOnOverlayImg">
+                        </div>
+
+                        <div class="ge-tryon-model-bar">
+                            <div>
+                                <span class="ge-kicker text-gold d-block" style="font-size: 0.65rem;" id="geTryOnActiveShape"><?= e($firstFrame['shape']); ?> Silhouette</span>
+                                <strong class="text-white" id="geTryOnActiveName"><?= e($firstFrame['name']); ?></strong>
+                            </div>
+                            <a href="product-details.php?slug=<?= e($firstFrame['slug']); ?>" class="btn btn-sm ge-btn-gold rounded-pill px-3" id="geTryOnDetailLink">
+                                View <i class="bi bi-arrow-up-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

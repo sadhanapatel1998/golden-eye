@@ -9,29 +9,12 @@
 }
 
 @media (max-width: 991.98px) {
-    .ge-hero,
-    .ge-hero-swiper,
-    .ge-hero-slide {
-        min-height: auto;
+    .ge-tryon-stage {
+        margin: 1rem auto 0;
     }
 
-    .ge-hero-slide {
-        padding: 4rem 0 5.5rem;
-    }
-
-    .ge-hero-mask-frame {
-        max-width: 340px;
-        margin: 2rem auto 0;
-    }
-
-    .ge-hero-mask-frame img {
-        height: 320px;
-    }
-
-    .ge-hero-floating-eyewear {
-        left: 0;
-        bottom: -1rem;
-        width: 190px;
+    .ge-tryon-model-img {
+        height: 410px;
     }
 
     .ge-runway-grid {
@@ -69,12 +52,16 @@
 }
 
 @media (max-width: 575.98px) {
+    .ge-header-inner {
+        min-height: 66px;
+    }
+
     .ge-logo-box {
-        padding: 0.5rem 0.9rem;
+        padding: 0.25rem 0;
     }
 
     .ge-logo-img {
-        height: 34px;
+        height: 40px;
     }
 
     .ge-runway-grid {

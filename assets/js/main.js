@@ -31,36 +31,67 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Hero Swiper
-    if (typeof Swiper !== 'undefined' && document.getElementById('geHeroSwiper')) {
-        const counterEl = document.getElementById('geHeroCounter');
-        const progressEl = document.getElementById('geHeroProgressBar');
-
-        const heroSwiper = new Swiper('#geHeroSwiper', {
-            loop: true,
-            speed: 850,
-            effect: 'fade',
-            fadeEffect: { crossFade: true },
-            autoplay: {
-                delay: 5500,
-                disableOnInteraction: false,
-            },
+    // Interactive Try-On Hero Slider & Model Face Overlay
+    if (typeof Swiper !== 'undefined' && document.getElementById('geTryOnSwiper')) {
+        new Swiper('#geTryOnSwiper', {
+            slidesPerView: 2.1,
+            spaceBetween: 10,
             navigation: {
-                nextEl: '.ge-hero-next',
-                prevEl: '.ge-hero-prev',
+                nextEl: '.ge-tryon-next',
+                prevEl: '.ge-tryon-prev',
             },
-            on: {
-                slideChange(swiper) {
-                    const idx = (swiper.realIndex ?? 0) + 1;
-                    const total = 3;
-                    if (counterEl) {
-                        counterEl.textContent = `0${idx} / 0${total}`;
-                    }
-                    if (progressEl) {
-                        progressEl.style.width = `${(idx / total) * 100}%`;
-                    }
-                },
+            breakpoints: {
+                576: { slidesPerView: 3, spaceBetween: 12 },
+                992: { slidesPerView: 3.3, spaceBetween: 12 },
+                1200: { slidesPerView: 4, spaceBetween: 12 },
             },
+        });
+    }
+
+    const tryOnCards = document.querySelectorAll('.ge-tryon-card');
+    const overlayWrap = document.getElementById('geTryOnOverlayWrap');
+    const overlayImg = document.getElementById('geTryOnOverlayImg');
+    const activeName = document.getElementById('geTryOnActiveName');
+    const activeShape = document.getElementById('geTryOnActiveShape');
+    const detailLink = document.getElementById('geTryOnDetailLink');
+    const enquireBtn = document.getElementById('geTryOnEnquireBtn');
+    const kickerEl = document.getElementById('geHeroTaglineKicker');
+    const titleEl = document.getElementById('geHeroTaglineTitle');
+    const subEl = document.getElementById('geHeroTaglineSub');
+
+    if (tryOnCards.length && overlayImg) {
+        const selectTryOnFrame = (card) => {
+            tryOnCards.forEach((c) => c.classList.remove('active'));
+            card.classList.add('active');
+
+            const d = card.dataset;
+            if (overlayWrap && overlayImg.getAttribute('src') !== d.frameSvg) {
+                overlayWrap.classList.add('is-swapping');
+                setTimeout(() => {
+                    overlayImg.src = d.frameSvg;
+                    overlayImg.alt = `${d.frameName} on model`;
+                    overlayWrap.classList.remove('is-swapping');
+                }, 130);
+            }
+
+            if (activeName) activeName.textContent = d.frameName || '';
+            if (activeShape) activeShape.textContent = `${d.frameShape || ''} Silhouette`;
+            if (detailLink && d.frameSlug) detailLink.href = `product-details.php?slug=${encodeURIComponent(d.frameSlug)}`;
+
+            if (kickerEl) kickerEl.textContent = d.frameKicker || '';
+            if (titleEl && d.frameHeadline) titleEl.innerHTML = d.frameHeadline;
+            if (subEl) subEl.textContent = d.frameTagline || '';
+
+            if (enquireBtn) {
+                enquireBtn.dataset.productId = d.frameId || '';
+                enquireBtn.dataset.productName = d.frameName || '';
+                enquireBtn.dataset.productImage = d.frameImg || '';
+            }
+        };
+
+        tryOnCards.forEach((card) => {
+            card.addEventListener('mouseenter', () => selectTryOnFrame(card));
+            card.addEventListener('click', () => selectTryOnFrame(card));
         });
     }
 

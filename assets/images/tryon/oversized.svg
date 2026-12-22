@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 96" fill="none">
+  <defs>
+    <linearGradient id="ovFrame" x1="0" y1="0" x2="260" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E1E52"/>
+      <stop offset="50%" stop-color="#6B3A88"/>
+      <stop offset="100%" stop-color="#281138"/>
+    </linearGradient>
+    <linearGradient id="ovLens" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#49245E" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#C59A49" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="13" width="90" height="70" rx="24" fill="url(#ovLens)" stroke="url(#ovFrame)" stroke-width="7"/>
+  <rect x="150" y="13" width="90" height="70" rx="24" fill="url(#ovLens)" stroke="url(#ovFrame)" stroke-width="7"/>
+  <path d="M110 32 C122 25, 138 25, 150 32" stroke="#F3D98E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 22 L72 22 L42 66 C32 58, 28 40, 34 22 Z" fill="#FFFFFF" fill-opacity="0.24"/>
+  <path d="M164 22 L202 22 L172 66 C162 58, 158 40, 164 22 Z" fill="#FFFFFF" fill-opacity="0.24"/>
+  <circle cx="27" cy="24" r="2.2" fill="#F3D98E"/>
+  <circle cx="233" cy="24" r="2.2" fill="#F3D98E"/>
+</svg>
