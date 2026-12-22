@@ -2,93 +2,134 @@
    GOLDEN EYE — Responsive Breakpoints (320px to 1440px+)
    ========================================================================== */
 
-@media (max-width: 1199.98px) {
-    .ge-bento-grid {
-        grid-auto-rows: 200px;
-    }
+@media (max-width: 1399.98px) {
+  .ge-logo-img {
+    height: 46px;
+  }
+
+  .ge-nav {
+    padding: 0 1.05rem;
+  }
+
+  .ge-nav-list {
+    gap: 0.95rem;
+  }
+
+  .ge-nav-link {
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .ge-header-actions .ge-btn-gold {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.78rem;
+  }
 }
 
 @media (max-width: 991.98px) {
-    .ge-tryon-stage {
-        margin: 1rem auto 0;
-    }
+  .ge-banner-img {
+    height: auto;
+    max-height: none;
+  }
 
-    .ge-tryon-model-img {
-        height: 410px;
-    }
+  .ge-banner-cta-bar {
+    position: static;
+    background: var(--ge-primary-dark);
+    padding: 1rem 0;
+  }
 
-    .ge-runway-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem 1rem;
-    }
+  .ge-banner-slide-editorial {
+    min-height: 400px;
+  }
 
-    .ge-runway-step {
-        margin-top: 0;
-    }
+  .ge-hero-arrow-prev,
+  .ge-hero-arrow-next {
+    width: 36px;
+    height: 36px;
+    top: 38%;
+  }
 
-    .ge-runway-arch {
-        height: 260px;
-    }
+  .ge-capsule-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1.15rem;
+  }
 
-    .ge-split-gender {
-        grid-template-columns: 1fr;
-    }
+  .ge-capsule-media {
+    height: 230px;
+  }
 
-    .ge-split-panel {
-        min-height: 380px;
-    }
+  .ge-split-gender {
+    grid-template-columns: 1fr;
+  }
 
-    .ge-about-collage {
-        min-height: 380px;
-    }
+  .ge-split-panel {
+    min-height: 380px;
+  }
 
-    .ge-about-photo-main {
-        height: 320px;
-    }
+  .ge-about-collage {
+    min-height: 380px;
+  }
 
-    .ge-about-photo-overlap {
-        height: 200px;
-    }
+  .ge-about-arch-frame {
+    height: 340px;
+  }
+
+  .ge-about-photo-main {
+    height: 100%;
+  }
+
+  .ge-about-photo-overlap {
+    height: 200px;
+  }
 }
 
 @media (max-width: 575.98px) {
-    .ge-header-inner {
-        min-height: 66px;
-    }
+  .ge-marquee-strip {
+    padding: 0.25rem 0;
+  }
+  .ge-marquee-item {
+    font-size: 0.5rem;
+  }
+  .ge-header-inner {
+    min-height: 66px;
+  }
 
-    .ge-logo-box {
-        padding: 0.25rem 0;
-    }
+  .ge-logo-box {
+    padding: 0.25rem 0;
+  }
 
-    .ge-logo-img {
-        height: 40px;
-    }
+  .ge-logo-img {
+    height: 40px;
+  }
 
-    .ge-runway-grid {
-        grid-template-columns: 1fr;
-    }
+  .ge-capsule-grid {
+    grid-template-columns: 1fr;
+    max-width: 330px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .ge-modal-visual,
-    .ge-modal-form-wrap {
-        padding: 1.5rem;
-    }
+  .ge-modal-visual,
+  .ge-modal-form-wrap {
+    padding: 1.5rem;
+  }
 
-    .ge-product-hover-actions {
-        opacity: 1;
-        transform: none;
-        position: static;
-        padding: 0.65rem;
-        background: var(--ge-ivory);
-    }
+  .ge-product-hover-actions {
+    opacity: 1;
+    transform: none;
+    position: static;
+    padding: 0.65rem;
+    background: var(--ge-ivory);
+  }
 
-    .ge-floating-actions {
-        right: 0.85rem;
-        bottom: 1rem;
-    }
+  .ge-floating-actions {
+    right: 0.85rem;
+    bottom: 1rem;
+  }
 
-    .ge-float-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 1.1rem;
-    }
+  .ge-float-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
 }

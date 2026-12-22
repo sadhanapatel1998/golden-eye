@@ -210,9 +210,9 @@ $ogImage = $ogImage ?? 'https://images.unsplash.com/photo-1531853867013-ae14926d
 
             <!-- Header Actions (Search + Enquire Now — No Cart / Account) -->
             <div class="ge-header-actions d-flex align-items-center gap-2 gap-md-3">
-                <button type="button" class="ge-icon-btn" id="geSearchToggle" aria-label="Search Eyewear" data-bs-toggle="collapse" data-bs-target="#geHeaderSearchBar" aria-expanded="false">
+                <!-- <button type="button" class="ge-icon-btn" id="geSearchToggle" aria-label="Search Eyewear" data-bs-toggle="collapse" data-bs-target="#geHeaderSearchBar" aria-expanded="false">
                     <i class="bi bi-search"></i>
-                </button>
+                </button> -->
                 <button type="button" class="btn ge-btn-gold d-none d-sm-inline-flex align-items-center gap-2 ge-magnetic" data-bs-toggle="modal" data-bs-target="#geEnquiryModal">
                     <span>Enquire Now</span>
                     <i class="bi bi-arrow-up-right"></i>
