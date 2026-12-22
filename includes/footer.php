@@ -2,19 +2,31 @@
 <footer class="ge-footer">
     <div class="ge-footer-glow" aria-hidden="true"></div>
     <div class="container-xl position-relative">
+        <!-- Top Boutique Highlight Bar -->
+        <div class="ge-footer-top-strip d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <span class="ge-footer-pill"><i class="bi bi-eye me-1"></i> FREE Certified Eye Test</span>
+                <span class="small opacity-75">Serving Sector 67, Gurugram Since 2019 &bull; Tom Ford, Gucci, Prada, Versace, Ray-Ban, Oakley</span>
+            </div>
+            <button type="button" class="btn btn-sm ge-btn-gold rounded-pill px-4 align-self-start align-self-md-auto" data-bs-toggle="modal" data-bs-target="#geEnquiryModal" data-enquiry-context="Footer Eye Test Booking">
+                Book Eye Test <i class="bi bi-arrow-up-right ms-1"></i>
+            </button>
+        </div>
+
         <div class="row g-5 pb-5 border-bottom border-light border-opacity-10">
             <div class="col-lg-4 col-md-6">
                 <a href="index.php" class="d-inline-block mb-3">
-                    <img src="<?= e(SITE_LOGO); ?>" alt="<?= e(SITE_NAME . ' - ' . SITE_TAGLINE); ?>" width="220" height="50">
+                    <img src="assets/images/logo/golden-eye-logo.png" alt="<?= e(SITE_NAME . ' - ' . SITE_TAGLINE); ?>" height="54" style="width: auto;">
                 </a>
                 <p class="ge-footer-desc">
-                    An enquiry-based luxury eyewear and optical fashion boutique. We curate sculptural sunglasses, architectural optical frames, and personalized lens consultations.
+                    Gurugram's trusted sunglasses and eyewear boutique at M3M Urbana Premium, Sector 67. Authentic designer frames, advanced prescription lenses, contact lenses, and personalized eye care under one roof.
                 </p>
-                <div class="d-flex gap-3 mt-4">
+                <div class="d-flex gap-2 mt-4">
                     <a href="<?= e(SOCIAL_INSTAGRAM); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                     <a href="<?= e(SOCIAL_FACEBOOK); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                     <a href="<?= e(SOCIAL_PINTEREST); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
                     <a href="<?= e(SOCIAL_YOUTUBE); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
                 </div>
             </div>
 
@@ -23,7 +35,7 @@
                 <ul class="ge-footer-links list-unstyled">
                     <li><a href="index.php">Home</a></li>
                     <li><a href="about.php">About Us</a></li>
-                    <li><a href="brands.php">Brands &amp; Edits</a></li>
+                    <li><a href="brands.php">Designer Brands</a></li>
                     <li><a href="gallery.php">Lookbook Gallery</a></li>
                     <li><a href="contact.php">Contact Us</a></li>
                     <li><a href="privacy-policy.php">Privacy Policy</a></li>
@@ -31,37 +43,40 @@
             </div>
 
             <div class="col-lg-3 col-md-6 col-6">
-                <h3 class="ge-footer-heading">Categories</h3>
+                <h3 class="ge-footer-heading">Collections</h3>
                 <ul class="ge-footer-links list-unstyled">
                     <li><a href="collections.php">All Collections</a></li>
                     <li><a href="eyeglasses.php">Eyeglasses</a></li>
                     <li><a href="sunglasses.php">Sunglasses</a></li>
                     <li><a href="contact-lenses.php">Contact Lenses</a></li>
-                    <li><a href="collections.php?gender=men">Men's Eyewear</a></li>
-                    <li><a href="collections.php?gender=women">Women's Eyewear</a></li>
+                    <li><a href="collections.php?gender=men">For Him</a></li>
+                    <li><a href="collections.php?gender=women">For Her</a></li>
+                    <li><a href="collections.php?gender=kids">For Kids</a></li>
                 </ul>
             </div>
 
             <div class="col-lg-3 col-md-6">
-                <h3 class="ge-footer-heading">Boutique Concierge</h3>
-                <ul class="ge-footer-contact list-unstyled">
-                    <li>
-                        <i class="bi bi-geo-alt"></i>
-                        <span><?= e(BOUTIQUE_ADDRESS); ?></span>
-                    </li>
-                    <li>
-                        <i class="bi bi-telephone"></i>
-                        <a href="tel:<?= e(CONTACT_PHONE_RAW); ?>"><?= e(CONTACT_PHONE); ?></a>
-                    </li>
-                    <li>
-                        <i class="bi bi-envelope"></i>
-                        <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>
-                    </li>
-                    <li>
-                        <i class="bi bi-clock"></i>
-                        <span><?= e(BOUTIQUE_HOURS); ?></span>
-                    </li>
-                </ul>
+                <div class="ge-footer-concierge-box">
+                    <h3 class="ge-footer-heading mb-3">Visit Our Store</h3>
+                    <ul class="ge-footer-contact list-unstyled mb-0">
+                        <li>
+                            <i class="bi bi-geo-alt"></i>
+                            <span><?= e(BOUTIQUE_ADDRESS); ?></span>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone"></i>
+                            <a href="tel:<?= e(CONTACT_PHONE_RAW); ?>"><?= e(CONTACT_PHONE); ?></a>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope"></i>
+                            <a href="mailto:<?= e(CONTACT_EMAIL); ?>"><?= e(CONTACT_EMAIL); ?></a>
+                        </li>
+                        <li>
+                            <i class="bi bi-clock"></i>
+                            <span><?= e(BOUTIQUE_HOURS); ?></span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
 

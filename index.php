@@ -380,14 +380,32 @@ $heroBanners = [
 </section>
 
 <!-- SECTION 13: FREQUENTLY ASKED QUESTIONS -->
-<section class="ge-section-white ge-reveal-section">
+<section class="ge-faq-section ge-reveal-section">
     <div class="container-xl">
-        <div class="row g-5">
+        <div class="row g-5 align-items-start">
             <div class="col-lg-5">
                 <span class="ge-kicker">CONCIERGE ANSWERS</span>
                 <h2 class="ge-section-title mt-2">Frequently Asked <span class="ge-italic-plum">Questions.</span></h2>
-                <p class="text-muted">Everything you need to know about our enquiry process, prescription lenses, and
-                    private styling.</p>
+                <p class="mb-4">Everything you need to know about our Sector 67 boutique, FREE certified eye test, designer brands, and custom lenses.</p>
+
+                <div class="ge-faq-concierge-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span class="ge-faq-concierge-icon"><i class="bi bi-chat-dots"></i></span>
+                        <div>
+                            <span class="ge-kicker text-gold d-block" style="font-size: 0.65rem;">GURUGRAM BOUTIQUE</span>
+                            <strong class="text-white">Need Personal Assistance?</strong>
+                        </div>
+                    </div>
+                    <p class=" opacity-75 mb-3">Visit us at M3M Urbana Premium, Sector 67 or speak directly with our optical stylists.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm ge-btn-gold rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#geEnquiryModal" data-enquiry-context="FAQ Concierge Enquiry">
+                            Ask a Question
+                        </button>
+                        <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm ge-btn-whatsapp-outline rounded-pill px-3">
+                            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
             </div>
             <div class="col-lg-7">
                 <div class="accordion ge-accordion" id="geFaqAccordion">
@@ -397,12 +415,13 @@ $heroBanners = [
                                 <button class="accordion-button <?= $i !== 0 ? 'collapsed' : ''; ?>" type="button"
                                     data-bs-toggle="collapse" data-bs-target="#faqBody<?= $i; ?>"
                                     aria-expanded="<?= $i === 0 ? 'true' : 'false'; ?>" aria-controls="faqBody<?= $i; ?>">
-                                    <?= e($faq['q']); ?>
+                                    <span class="ge-faq-num">0<?= $i + 1; ?></span>
+                                    <span><?= e($faq['q']); ?></span>
                                 </button>
                             </h3>
                             <div id="faqBody<?= $i; ?>" class="accordion-collapse collapse <?= $i === 0 ? 'show' : ''; ?>"
                                 aria-labelledby="faqHead<?= $i; ?>" data-bs-parent="#geFaqAccordion">
-                                <div class="accordion-body text-muted">
+                                <div class="accordion-body">
                                     <?= e($faq['a']); ?>
                                 </div>
                             </div>
@@ -416,30 +435,45 @@ $heroBanners = [
 
 <!-- SECTION 14: CONTACT CTA -->
 <section class="ge-cta-section">
-    <div class="container-xl">
+    <div class="ge-cta-glow" aria-hidden="true"></div>
+    <div class="ge-cta-ghost" aria-hidden="true">GOLDEN EYE</div>
+    <div class="container-xl position-relative z-2">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <span class="ge-kicker text-gold">PERSONALIZED CONCIERGE</span>
-                <h2 class="ge-section-title mt-2">Your Next Signature Look <span class="ge-italic-gold">Awaits.</span>
-                </h2>
-                <p class="lead opacity-75 mb-4">
-                    Have a specific frame in mind or want our stylists to shortlist silhouettes for you? Reach out
-                    directly.
+                <span class="ge-kicker text-gold">M3M URBANA PREMIUM &bull; SECTOR 67, GURUGRAM</span>
+                <h2 class="ge-section-title mt-2">Your Next Signature Look <span class="ge-italic-gold">Awaits.</span></h2>
+                <p class="lead opacity-75 mb-4" style="max-width: 560px;">
+                    Visit Golden Eye for authentic designer eyewear, a FREE eye test by our certified optometrist, or reach out for instant frame pricing.
                 </p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="ge-hero-chip"><i class="bi bi-eye me-1"></i> FREE Eye Test</span>
+                    <span class="ge-hero-chip"><i class="bi bi-gem me-1"></i> Authentic Brands</span>
+                    <span class="ge-hero-chip"><i class="bi bi-geo-alt me-1"></i> Sector 67, Gurugram</span>
+                </div>
+
                 <div class="d-flex flex-wrap gap-3">
-                    <button type="button" class="btn ge-btn-gold ge-magnetic" data-bs-toggle="modal"
+                    <button type="button" class="btn ge-btn-gold rounded-pill px-4 ge-magnetic" data-bs-toggle="modal"
                         data-bs-target="#geEnquiryModal">
                         Enquire Now <i class="bi bi-arrow-up-right ms-2"></i>
                     </button>
                     <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer"
-                        class="btn ge-btn-whatsapp-outline">
+                        class="btn ge-btn-whatsapp-outline rounded-pill px-4">
                         <i class="bi bi-whatsapp me-2"></i> WhatsApp Us
                     </a>
                 </div>
             </div>
-            <div class="col-lg-5 text-center">
-                <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
-                    alt="Golden Eye Signature Frame" class="ge-cta-float-img ge-float-anim" loading="lazy">
+            <div class="col-lg-5">
+                <div class="ge-cta-visual-wrap ge-float-anim">
+                    <div class="ge-cta-img-frame">
+                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
+                            alt="Golden Eye Signature Frame" class="ge-cta-float-img" loading="lazy">
+                    </div>
+                    <div class="ge-cta-float-pill">
+                        <i class="bi bi-stars text-gold"></i>
+                        <span>Serving Gurugram Since 2019</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
