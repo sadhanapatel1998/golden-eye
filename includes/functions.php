@@ -174,3 +174,31 @@ function ge_label(string $slug): string
 {
     return ucwords(str_replace('-', ' ', $slug));
 }
+
+/**
+ * Render dynamic Bootstrap breadcrumb navigation.
+ * Pass optional $items = [['label' => '...', 'url' => '...'], ...]; last item is active.
+ */
+function ge_render_breadcrumb(array $items = [], string $fallbackLabel = ''): string
+{
+    if (empty($items)) {
+        $label = $fallbackLabel ?: ge_label((string) ($GLOBALS['activePage'] ?? 'Page'));
+        $items = [['label' => $label]];
+    }
+
+    $html = '<nav aria-label="breadcrumb" class="ge-breadcrumb mb-3"><ol class="breadcrumb mb-0">';
+    $html .= '<li class="breadcrumb-item"><a href="index.php">Home</a></li>';
+
+    $lastIdx = count($items) - 1;
+    foreach ($items as $idx => $item) {
+        $label = e($item['label'] ?? '');
+        if ($idx === $lastIdx || empty($item['url'])) {
+            $html .= '<li class="breadcrumb-item active" aria-current="page">' . $label . '</li>';
+        } else {
+            $html .= '<li class="breadcrumb-item"><a href="' . e($item['url']) . '">' . $label . '</a></li>';
+        }
+    }
+
+    $html .= '</ol></nav>';
+    return $html;
+}

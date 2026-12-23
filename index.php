@@ -149,7 +149,7 @@ $heroBanners = [
                         <img src="assets/images/about/about-img.jpg"
                             alt="Golden Eye Lifestyle Portrait" class="ge-about-photo-main" loading="lazy">
                     </div>
-                    <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
+                    <img src="assets/images/resource/about-small.jpg"
                         alt="Handcrafted Eyewear Frame" class="ge-about-photo-overlap ge-float-anim" loading="lazy">
                     <div class="ge-about-badge">
                         <span class="ge-about-badge-icon"><i class="bi bi-stars"></i></span>
@@ -479,7 +479,7 @@ $heroBanners = [
             <div class="col-lg-5">
                 <div class="ge-cta-visual-wrap ge-float-anim">
                     <div class="ge-cta-img-frame">
-                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80"
+                        <img src="assets/images/resource/about-small.jpg"
                             alt="Golden Eye Signature Frame" class="ge-cta-float-img" loading="lazy">
                     </div>
                     <div class="ge-cta-float-pill">

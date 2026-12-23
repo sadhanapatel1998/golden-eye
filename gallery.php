@@ -10,21 +10,6 @@ require_once __DIR__ . '/includes/data.php';
 ob_start();
 ?>
 
-<section class="ge-page-banner">
-    <div class="ge-page-banner-bg" style="background-image: url('https://images.unsplash.com/photo-1672093977441-949375db52e1?auto=format&fit=crop&w=1400&q=80');"></div>
-    <div class="ge-page-banner-overlay"></div>
-    <div class="container-xl position-relative z-2">
-        <nav aria-label="breadcrumb" class="ge-breadcrumb mb-3">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item"><a href="index.php">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Gallery</li>
-            </ol>
-        </nav>
-        <h1 class="display-4 fw-bold mb-2">Editorial <span class="ge-italic-gold">Lookbook</span></h1>
-        <p class="lead opacity-75 mb-0">Click any photograph to inspect full-screen in our lightbox.</p>
-    </div>
-</section>
-
 <section class="ge-section-ivory">
     <div class="container-xl">
         <div class="d-flex flex-wrap gap-2 justify-content-center mb-5">

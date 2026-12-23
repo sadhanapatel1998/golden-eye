@@ -39,32 +39,19 @@ $colorOptions = ['#180D26' => 'Midnight Plum', '#C59A49' => 'Metallic Gold', '#4
 $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
 ?>
 
-<!-- Inner Page Banner -->
-<section class="ge-page-banner">
-    <div class="ge-page-banner-bg" style="background-image: url('<?= e($catalogueConfig['bannerImage']); ?>');"></div>
-    <div class="ge-page-banner-overlay"></div>
-    <div class="container-xl position-relative z-2">
-        <nav aria-label="breadcrumb" class="ge-breadcrumb mb-3">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item"><a href="index.php">Home</a></li>
-                <li class="breadcrumb-item active" aria-current="page"><?= e($catalogueConfig['breadcrumbLabel']); ?></li>
-            </ol>
-        </nav>
-        <h1 class="display-4 fw-bold mb-2"><?= e($catalogueConfig['bannerTitle']); ?></h1>
-        <p class="lead opacity-75 mb-0" style="max-width: 620px;"><?= e($catalogueConfig['bannerSubtitle']); ?></p>
-    </div>
-</section>
-
 <!-- Catalogue Section -->
 <section class="ge-section-ivory py-5">
     <div class="container-xl">
         <div class="row g-4">
-            <!-- Desktop Filter Sidebar -->
+            <!-- Desktop Sticky Filter Sidebar -->
             <aside class="col-lg-3 d-none d-lg-block" aria-label="Product Filters">
-                <div class="ge-filter-sidebar sticky-top" style="top: 96px;">
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                        <h2 class="h5 mb-0">Refine Selection</h2>
-                        <a href="<?= e($currentScript); ?>" class="small text-decoration-none text-plum">Reset</a>
+                <div class="ge-filter-sidebar">
+                    <div class="ge-filter-header">
+                        <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2">
+                            <i class="bi bi-sliders2-vertical text-gold"></i>
+                            <span>Refine Selection</span>
+                        </h2>
+                        <a href="<?= e($currentScript); ?>" class="ge-filter-reset">Reset</a>
                     </div>
                     <?php include __DIR__ . '/catalogue-filter-form.php'; ?>
                 </div>
@@ -73,31 +60,51 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
             <!-- Product Grid & Controls -->
             <div class="col-lg-9">
                 <!-- Top Toolbar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4 pb-3 border-bottom border-ge-subtle">
-                    <div class="d-flex align-items-center gap-3">
-                        <button type="button" class="btn ge-btn-outline-plum d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#geFilterOffcanvas" aria-controls="geFilterOffcanvas">
-                            <i class="bi bi-sliders me-1"></i> Filters
-                        </button>
+                <div class="ge-catalogue-toolbar d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2 gap-md-3 mb-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between justify-content-md-start gap-2">
                         <p class="mb-0 text-muted small">
-                            Showing <strong><?= $totalCount; ?></strong> <?= $totalCount === 1 ? 'frame' : 'frames'; ?>
+                            Showing <strong class="text-plum"><?= $totalCount; ?></strong> <?= $totalCount === 1 ? 'frame' : 'frames'; ?>
                             <?php if ($filters['q'] !== ''): ?>
                                 for &ldquo;<?= e($filters['q']); ?>&rdquo;
                             <?php endif; ?>
                         </p>
+                        <?php
+                        $activeBadges = [];
+                        if (!$lockedCategory && $filters['category'] !== 'all') { $activeBadges[] = ge_label($filters['category']); }
+                        if ($filters['gender'] !== 'all') { $activeBadges[] = ge_label($filters['gender']); }
+                        if ($filters['brand'] !== 'all') { $activeBadges[] = $filters['brand']; }
+                        if ($filters['shape'] !== 'all') { $activeBadges[] = ge_label($filters['shape']); }
+                        if ($filters['material'] !== 'all') { $activeBadges[] = ge_label($filters['material']); }
+                        if ($filters['frame_type'] !== 'all') { $activeBadges[] = ge_label($filters['frame_type']); }
+                        if ($filters['color'] !== 'all' && isset($colorOptions[$filters['color']])) { $activeBadges[] = $colorOptions[$filters['color']]; }
+                        ?>
+                        <?php if (!empty($activeBadges)): ?>
+                            <div class="d-flex flex-wrap align-items-center gap-1">
+                                <?php foreach ($activeBadges as $badge): ?>
+                                    <span class="ge-active-chip"><?= e($badge); ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
                     </div>
 
-                    <form method="get" action="<?= e($currentScript); ?>" class="d-flex align-items-center gap-2">
-                        <?php foreach ($filters as $k => $v): if ($k !== 'sort' && $v !== '' && $v !== 'all'): ?>
-                            <input type="hidden" name="<?= e($k); ?>" value="<?= e($v); ?>">
-                        <?php endif; endforeach; ?>
-                        <label for="geSortSelect" class="small text-muted text-nowrap">Sort by:</label>
-                        <select name="sort" id="geSortSelect" class="form-select form-select-sm ge-form-control" onchange="this.form.submit()">
-                            <option value="featured" <?= $filters['sort'] === 'featured' ? 'selected' : ''; ?>>Featured</option>
-                            <option value="name-asc" <?= $filters['sort'] === 'name-asc' ? 'selected' : ''; ?>>Name: A – Z</option>
-                            <option value="name-desc" <?= $filters['sort'] === 'name-desc' ? 'selected' : ''; ?>>Name: Z – A</option>
-                            <option value="newest" <?= $filters['sort'] === 'newest' ? 'selected' : ''; ?>>Latest Code</option>
-                        </select>
-                    </form>
+                    <div class="ge-toolbar-actions d-flex align-items-center justify-content-between justify-content-md-end gap-2">
+                        <button type="button" class="btn btn-sm ge-btn-outline-plum rounded-pill px-3 d-lg-none ge-mobile-filter-btn" data-bs-toggle="offcanvas" data-bs-target="#geFilterOffcanvas" aria-controls="geFilterOffcanvas">
+                            <i class="bi bi-sliders2-vertical me-1"></i> Filters
+                        </button>
+
+                        <form method="get" action="<?= e($currentScript); ?>" class="d-flex align-items-center gap-2 ms-auto">
+                            <?php foreach ($filters as $k => $v): if ($k !== 'sort' && $v !== '' && $v !== 'all'): ?>
+                                <input type="hidden" name="<?= e($k); ?>" value="<?= e($v); ?>">
+                            <?php endif; endforeach; ?>
+                            <label for="geSortSelect" class="small text-muted text-nowrap mb-0">Sort:</label>
+                            <select name="sort" id="geSortSelect" class="form-select form-select-sm ge-form-control ge-sort-select" onchange="this.form.submit()">
+                                <option value="featured" <?= $filters['sort'] === 'featured' ? 'selected' : ''; ?>>Featured</option>
+                                <option value="name-asc" <?= $filters['sort'] === 'name-asc' ? 'selected' : ''; ?>>Name: A – Z</option>
+                                <option value="name-desc" <?= $filters['sort'] === 'name-desc' ? 'selected' : ''; ?>>Name: Z – A</option>
+                                <option value="newest" <?= $filters['sort'] === 'newest' ? 'selected' : ''; ?>>Latest Code</option>
+                            </select>
+                        </form>
+                    </div>
                 </div>
 
                 <!-- Product Grid -->
@@ -123,7 +130,16 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
                     <!-- Pagination -->
                     <?php if ($totalPages > 1): ?>
                         <nav aria-label="Catalogue pagination" class="mt-5">
-                            <ul class="pagination justify-content-center">
+                            <ul class="pagination ge-pagination justify-content-center align-items-center gap-2 mb-0">
+                                <?php
+                                $prevPage = max(1, $currentPage - 1);
+                                $prevUrl = $currentScript . '?' . http_build_query(array_merge($_GET, ['page' => $prevPage]));
+                                ?>
+                                <li class="page-item <?= $currentPage <= 1 ? 'disabled' : ''; ?>">
+                                    <a class="page-link ge-page-arrow" href="<?= e($prevUrl); ?>" aria-label="Previous page">
+                                        <i class="bi bi-arrow-left"></i>
+                                    </a>
+                                </li>
                                 <?php for ($p = 1; $p <= $totalPages; $p++):
                                     $query = array_merge($_GET, ['page' => $p]);
                                     $url = $currentScript . '?' . http_build_query($query);
@@ -132,6 +148,15 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
                                         <a class="page-link" href="<?= e($url); ?>"><?= $p; ?></a>
                                     </li>
                                 <?php endfor; ?>
+                                <?php
+                                $nextPage = min($totalPages, $currentPage + 1);
+                                $nextUrl = $currentScript . '?' . http_build_query(array_merge($_GET, ['page' => $nextPage]));
+                                ?>
+                                <li class="page-item <?= $currentPage >= $totalPages ? 'disabled' : ''; ?>">
+                                    <a class="page-link ge-page-arrow" href="<?= e($nextUrl); ?>" aria-label="Next page">
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </li>
                             </ul>
                         </nav>
                     <?php endif; ?>
@@ -142,10 +167,16 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
 </section>
 
 <!-- Mobile Filter Offcanvas -->
-<div class="offcanvas offcanvas-start" tabindex="-1" id="geFilterOffcanvas" aria-labelledby="geFilterOffcanvasLabel">
-    <div class="offcanvas-header bg-dark text-white">
-        <h5 class="offcanvas-title" id="geFilterOffcanvasLabel">Refine Eyewear</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+<div class="offcanvas offcanvas-start ge-filter-offcanvas" tabindex="-1" id="geFilterOffcanvas" aria-labelledby="geFilterOffcanvasLabel">
+    <div class="offcanvas-header ge-filter-offcanvas-header text-white">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-sliders2-vertical text-gold"></i>
+            <h5 class="offcanvas-title mb-0" id="geFilterOffcanvasLabel">Refine Eyewear</h5>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <a href="<?= e($currentScript); ?>" class="small text-gold text-decoration-none fw-semibold me-1">Reset</a>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
     </div>
     <div class="offcanvas-body">
         <?php include __DIR__ . '/catalogue-filter-form.php'; ?>

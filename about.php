@@ -10,33 +10,6 @@ require_once __DIR__ . '/includes/data.php';
 ob_start();
 ?>
 
-<!-- 1. Inner Page Banner -->
-<section class="ge-page-banner">
-    <div class="ge-page-banner-bg" style="background-image: url('https://images.unsplash.com/photo-1677123718817-5a203404d638?auto=format&fit=crop&w=1400&q=80');"></div>
-    <div class="ge-page-banner-overlay"></div>
-    <div class="container-xl position-relative z-2">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-8">
-                <nav aria-label="breadcrumb" class="ge-breadcrumb mb-3">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a href="index.php">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
-                    </ol>
-                </nav>
-                <h1 class="display-4 fw-bold mb-2">About <span class="ge-italic-gold">Golden Eye</span></h1>
-            </div>
-            <div class="col-lg-4 d-none d-lg-block">
-                <div class="ge-banner-glass-card">
-                    <span class="ge-kicker text-gold d-block mb-1">BOUTIQUE FLAGSHIP</span>
-                    <strong class="d-block text-white mb-1">M3M Urbana Premium, Sector 67</strong>
-                    <span class="small text-lavender d-block mb-2">FREE Certified Eye Test &bull; Open Daily</span>
-                    <a href="contact.php" class="small text-gold text-decoration-none fw-semibold">Plan Your Visit <i class="bi bi-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- 2. Brand Story & Editorial Collage -->
 <section class="ge-section-lavender ge-about-editorial ge-reveal-section">
     <div class="ge-bg-ghost-word" aria-hidden="true">SINCE 2019</div>

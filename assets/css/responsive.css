@@ -102,6 +102,12 @@
 }
 
 @media (max-width: 575.98px) {
+  .ge-page-banner {
+    padding: 2rem 0;
+  }
+  .ge-page-banner {
+    min-height: 180px;
+  }
   .ge-capsule-section {
     padding: 3rem 0;
 }
