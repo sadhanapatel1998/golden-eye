@@ -440,25 +440,38 @@ $heroBanners = [
     <div class="container-xl position-relative z-2">
         <div class="row align-items-center g-5">
             <div class="col-lg-7">
-                <span class="ge-kicker text-gold">M3M URBANA PREMIUM &bull; SECTOR 67, GURUGRAM</span>
-                <h2 class="ge-section-title mt-2">Your Next Signature Look <span class="ge-italic-gold">Awaits.</span></h2>
-                <p class="lead opacity-75 mb-4" style="max-width: 560px;">
+                <div class="d-inline-flex align-items-center gap-3 mb-2">
+                    <span class="ge-kicker">M3M URBANA PREMIUM &bull; SECTOR 67, GURUGRAM</span>
+                    <span class="ge-kicker-line d-none d-sm-inline-block"></span>
+                </div>
+                <h2 class="ge-section-title text-dark mt-1">Your Next Signature Look <span class="ge-italic-plum">Awaits.</span></h2>
+                <p class="text-muted mb-4" style="max-width: 540px;">
                     Visit Golden Eye for authentic designer eyewear, a FREE eye test by our certified optometrist, or reach out for instant frame pricing.
                 </p>
 
-                <div class="d-flex flex-wrap gap-2 mb-4">
-                    <span class="ge-hero-chip"><i class="bi bi-eye me-1"></i> FREE Eye Test</span>
-                    <span class="ge-hero-chip"><i class="bi bi-gem me-1"></i> Authentic Brands</span>
-                    <span class="ge-hero-chip"><i class="bi bi-geo-alt me-1"></i> Sector 67, Gurugram</span>
+                <!-- 3-Column Divided Feature Strip -->
+                <div class="ge-cta-features mb-4">
+                    <div class="ge-cta-feature-item">
+                        <span class="ge-cta-feature-icon"><i class="bi bi-eye"></i></span>
+                        <strong>FREE Eye Test</strong>
+                    </div>
+                    <div class="ge-cta-feature-item">
+                        <span class="ge-cta-feature-icon"><i class="bi bi-gem"></i></span>
+                        <strong>Authentic Brands</strong>
+                    </div>
+                    <div class="ge-cta-feature-item">
+                        <span class="ge-cta-feature-icon"><i class="bi bi-geo-alt"></i></span>
+                        <strong>Sector 67, Gurugram</strong>
+                    </div>
                 </div>
 
                 <div class="d-flex flex-wrap gap-3">
-                    <button type="button" class="btn ge-btn-gold rounded-pill px-4 ge-magnetic" data-bs-toggle="modal"
+                    <button type="button" class="btn ge-btn-plum rounded-pill px-4 ge-magnetic" data-bs-toggle="modal"
                         data-bs-target="#geEnquiryModal">
-                        Enquire Now <i class="bi bi-arrow-up-right ms-2"></i>
+                        Enquire Now <i class="bi bi-arrow-right ms-2"></i>
                     </button>
                     <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer"
-                        class="btn ge-btn-whatsapp-outline rounded-pill px-4">
+                        class="btn ge-btn-whatsapp-green rounded-pill px-4">
                         <i class="bi bi-whatsapp me-2"></i> WhatsApp Us
                     </a>
                 </div>
@@ -470,7 +483,7 @@ $heroBanners = [
                             alt="Golden Eye Signature Frame" class="ge-cta-float-img" loading="lazy">
                     </div>
                     <div class="ge-cta-float-pill">
-                        <i class="bi bi-stars text-gold"></i>
+                        <i class="bi bi-stars"></i>
                         <span>Serving Gurugram Since 2019</span>
                     </div>
                 </div>

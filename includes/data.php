@@ -360,12 +360,12 @@ $frameShapes = [
 
 // Confirmed Designer Eyewear Brands at Golden Eye, Sector 67, Gurugram
 $brands = [
-    ['name' => 'Tom Ford', 'origin' => 'Luxury Couture', 'tagline' => 'Iconic T-bar silhouettes & sculpted Italian acetate'],
-    ['name' => 'Gucci', 'origin' => 'Italian Fashion', 'tagline' => 'Bold runway sunglasses & expressive optical frames'],
-    ['name' => 'Prada', 'origin' => 'Milanese Craft', 'tagline' => 'Architectural lines & contemporary luxury eyewear'],
-    ['name' => 'Versace', 'origin' => 'Statement Glamour', 'tagline' => 'Medusa-detailed frames with unmistakable presence'],
-    ['name' => 'Ray-Ban', 'origin' => 'Timeless Icons', 'tagline' => 'Classic Aviators, Wayfarers & polarized sun classics'],
-    ['name' => 'Oakley', 'origin' => 'Performance Optics', 'tagline' => 'Precision sport & active lifestyle eyewear'],
+    ['slug' => 'tom-ford', 'name' => 'Tom Ford', 'origin' => 'Luxury Couture', 'tagline' => 'Iconic T-bar silhouettes & sculpted Italian acetate'],
+    ['slug' => 'gucci', 'name' => 'Gucci', 'origin' => 'Italian Fashion', 'tagline' => 'Bold runway sunglasses & expressive optical frames'],
+    ['slug' => 'prada', 'name' => 'Prada', 'origin' => 'Milanese Craft', 'tagline' => 'Architectural lines & contemporary luxury eyewear'],
+    ['slug' => 'versace', 'name' => 'Versace', 'origin' => 'Statement Glamour', 'tagline' => 'Medusa-detailed frames with unmistakable presence'],
+    ['slug' => 'ray-ban', 'name' => 'Ray-Ban', 'origin' => 'Timeless Icons', 'tagline' => 'Classic Aviators, Wayfarers & polarized sun classics'],
+    ['slug' => 'oakley', 'name' => 'Oakley', 'origin' => 'Performance Optics', 'tagline' => 'Precision sport & active lifestyle eyewear'],
 ];
 
 $faqs = [

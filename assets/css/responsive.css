@@ -102,6 +102,9 @@
 }
 
 @media (max-width: 575.98px) {
+  .ge-capsule-section {
+    padding: 3rem 0;
+}
   .ge-marquee-strip {
     padding: 0.25rem 0;
   }
@@ -131,10 +134,61 @@
   }
 
   .ge-capsule-grid {
-    grid-template-columns: 1fr;
-    max-width: 330px;
-    margin-left: auto;
-    margin-right: auto;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    max-width: 100%;
+  }
+
+  .ge-capsule-media {
+    height: 190px;
+  }
+
+    .ge-capsule-body {
+        margin-top: -33px;
+        padding: 1.75rem 0.65rem 1.2rem;
+        border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+    }
+
+  .ge-capsule-icon {
+    width: 36px;
+    height: 36px;
+    top: -18px;
+    font-size: 0.95rem;
+  }
+
+  .ge-capsule-title {
+    font-size: 0.96rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .ge-capsule-sub {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    margin-bottom: 0.85rem;
+  }
+
+  .ge-capsule-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .ge-filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ge-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ge-tab-btn {
+    white-space: nowrap;
+    padding: 0.44rem 0.95rem;
+    font-size: 0.74rem;
   }
 
   .ge-modal-visual,

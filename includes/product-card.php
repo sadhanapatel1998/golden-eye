@@ -33,34 +33,24 @@ $detailUrl = 'product-details.php?slug=' . urlencode($pSlug);
         <div>
             <div class="d-flex align-items-center justify-content-between mb-1">
                 <span class="ge-product-brand"><?= e($pBrand); ?></span>
-                <span class="ge-product-code"><?= e(strtoupper($pId)); ?></span>
+                <span class="ge-product-cat-label"><?= e(ge_label($pCategory)); ?></span>
             </div>
             <h3 class="ge-product-title">
                 <a href="<?= e($detailUrl); ?>"><?= e($pName); ?></a>
             </h3>
         </div>
 
-        <div class="d-flex align-items-center justify-content-between mt-3 pt-2 border-top border-ge-subtle">
-            <div class="ge-swatches" aria-label="Available finishes">
-                <?php foreach ($pColors as $hex): ?>
-                    <span class="ge-swatch" style="background-color: <?= e($hex); ?>;" title="Finish <?= e($hex); ?>"></span>
-                <?php endforeach; ?>
-            </div>
-            <span class="ge-product-cat-label"><?= e(ge_label($pCategory)); ?></span>
-        </div>
-
-        <div class="ge-product-footer-actions d-flex gap-2 mt-3">
-            <a href="<?= e($detailUrl); ?>" class="btn ge-card-btn-outline">Details</a>
+        <div class="ge-product-footer-actions mt-3 pt-2 border-top border-ge-subtle">
             <button
                 type="button"
-                class="btn ge-card-btn-gold ge-enquiry-btn"
+                class="btn ge-card-btn-gold ge-enquiry-btn w-100"
                 data-product-id="<?= e($pId); ?>"
                 data-product-name="<?= e($pName); ?>"
                 data-product-brand="<?= e($pBrand); ?>"
                 data-product-image="<?= e($pImage); ?>"
                 data-bs-toggle="modal"
                 data-bs-target="#geEnquiryModal">
-                Enquire Now
+                Enquire Now <i class="bi bi-arrow-up-right ms-1"></i>
             </button>
         </div>
     </div>
