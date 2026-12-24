@@ -79,19 +79,18 @@
         </div>
     </div>
 
-    <div class="ge-filter-group mb-4">
+    <div class="ge-filter-group mb-3">
         <span class="ge-filter-label">Color Finish</span>
-        <div class="ge-filter-swatches">
-            <label class="ge-filter-swatch-opt <?= $filters['color'] === 'all' ? 'is-active' : ''; ?>">
+        <div class="ge-filter-swatches align-items-center">
+            <label class="ge-filter-swatch-opt ge-swatch-all <?= $filters['color'] === 'all' ? 'is-active' : ''; ?>">
                 <input type="radio" name="color" value="all" <?= $filters['color'] === 'all' ? 'checked' : ''; ?> onchange="this.form.submit()">
                 All
             </label>
             <?php foreach ($colorOptions as $hex => $label): ?>
                 <?php $isColorActive = strcasecmp($filters['color'], $hex) === 0; ?>
-                <label class="ge-filter-swatch-opt <?= $isColorActive ? 'is-active' : ''; ?>">
+                <label class="ge-filter-swatch-dot-wrap <?= $isColorActive ? 'is-active' : ''; ?>" title="<?= e($label); ?>" aria-label="<?= e($label); ?>">
                     <input type="radio" name="color" value="<?= e($hex); ?>" <?= $isColorActive ? 'checked' : ''; ?> onchange="this.form.submit()">
                     <span class="ge-filter-swatch-dot" style="background: <?= e($hex); ?>;"></span>
-                    <?= e($label); ?>
                 </label>
             <?php endforeach; ?>
         </div>

@@ -70,18 +70,26 @@ $currentScript = basename($_SERVER['PHP_SELF'] ?? 'collections.php');
                         </p>
                         <?php
                         $activeBadges = [];
-                        if (!$lockedCategory && $filters['category'] !== 'all') { $activeBadges[] = ge_label($filters['category']); }
-                        if ($filters['gender'] !== 'all') { $activeBadges[] = ge_label($filters['gender']); }
-                        if ($filters['brand'] !== 'all') { $activeBadges[] = $filters['brand']; }
-                        if ($filters['shape'] !== 'all') { $activeBadges[] = ge_label($filters['shape']); }
-                        if ($filters['material'] !== 'all') { $activeBadges[] = ge_label($filters['material']); }
-                        if ($filters['frame_type'] !== 'all') { $activeBadges[] = ge_label($filters['frame_type']); }
-                        if ($filters['color'] !== 'all' && isset($colorOptions[$filters['color']])) { $activeBadges[] = $colorOptions[$filters['color']]; }
+                        if (!$lockedCategory && $filters['category'] !== 'all') { $activeBadges['category'] = ge_label($filters['category']); }
+                        if ($filters['gender'] !== 'all') { $activeBadges['gender'] = ge_label($filters['gender']); }
+                        if ($filters['brand'] !== 'all') { $activeBadges['brand'] = $filters['brand']; }
+                        if ($filters['shape'] !== 'all') { $activeBadges['shape'] = ge_label($filters['shape']); }
+                        if ($filters['material'] !== 'all') { $activeBadges['material'] = ge_label($filters['material']); }
+                        if ($filters['frame_type'] !== 'all') { $activeBadges['frame_type'] = ge_label($filters['frame_type']); }
+                        if ($filters['color'] !== 'all' && isset($colorOptions[$filters['color']])) { $activeBadges['color'] = $colorOptions[$filters['color']]; }
+                        if ($filters['q'] !== '') { $activeBadges['q'] = '"' . $filters['q'] . '"'; }
                         ?>
                         <?php if (!empty($activeBadges)): ?>
                             <div class="d-flex flex-wrap align-items-center gap-1">
-                                <?php foreach ($activeBadges as $badge): ?>
-                                    <span class="ge-active-chip"><?= e($badge); ?></span>
+                                <?php foreach ($activeBadges as $fKey => $badge):
+                                    $removeQuery = $_GET;
+                                    unset($removeQuery[$fKey], $removeQuery['page']);
+                                    $removeUrl = $currentScript . (!empty($removeQuery) ? '?' . http_build_query($removeQuery) : '');
+                                ?>
+                                    <a href="<?= e($removeUrl); ?>" class="ge-active-chip text-decoration-none" title="Remove filter">
+                                        <span><?= e($badge); ?></span>
+                                        <i class="bi bi-x"></i>
+                                    </a>
                                 <?php endforeach; ?>
                             </div>
                         <?php endif; ?>

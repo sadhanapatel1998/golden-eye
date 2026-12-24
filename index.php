@@ -220,7 +220,7 @@ $heroBanners = [
 
 <!-- SECTION 6: DESIGNER BRAND CAMPAIGN MOSAIC -->
 <section class="ge-brand-mosaic-section ge-reveal-section">
-    <div class="ge-brand-mosaic-bg" style="background-image: url('https://images.unsplash.com/photo-1547194444-a435dc9fc2aa?auto=format&fit=crop&w=1600&q=80');" aria-hidden="true"></div>
+    <div class="ge-brand-mosaic-bg" style="background-image: url('assets/images/products/ray-ban-crystal-grey-wayfarer.jpeg');" aria-hidden="true"></div>
     <div class="ge-brand-mosaic-overlay" aria-hidden="true"></div>
     <div class="container-xl position-relative z-2">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-4 gap-3">
@@ -432,6 +432,56 @@ $heroBanners = [
         </div>
     </div>
 </section>
+
+<!-- SECTION 13B: VERTICAL EDITORIAL GALLERY SLIDER -->
+<?php
+$localGalleryFiles = glob(__DIR__ . '/assets/images/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', GLOB_BRACE) ?: [];
+natsort($localGalleryFiles);
+$homeGalleryImages = [];
+foreach ($localGalleryFiles as $filePath) {
+    $homeGalleryImages[] = 'assets/images/gallery/' . basename($filePath);
+}
+if (empty($homeGalleryImages) && !empty($galleryItems)) {
+    foreach ($galleryItems as $gItem) {
+        $homeGalleryImages[] = $gItem['image'];
+    }
+}
+?>
+<?php if (!empty($homeGalleryImages)): ?>
+<section class="ge-gallery-strip-section ge-reveal-section">
+    <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+            <div>
+                <span class="ge-kicker">LOOKBOOK &amp; CAMPAIGNS</span>
+                <h2 class="ge-section-title mt-1 mb-0">Signature <span class="ge-italic-plum">Frames in Motion.</span></h2>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="ge-slider-btn ge-gallery-prev" aria-label="Previous gallery slide">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+                <button type="button" class="ge-slider-btn ge-gallery-next" aria-label="Next gallery slide">
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+                <a href="gallery.php" class="btn btn-sm ge-btn-outline-plum rounded-pill px-3 ms-1">View Gallery</a>
+            </div>
+        </div>
+
+        <div class="swiper ge-gallery-swiper" id="geGallerySwiper">
+            <div class="swiper-wrapper">
+                <?php foreach ($homeGalleryImages as $idx => $imgUrl): ?>
+                    <div class="swiper-slide">
+                        <a href="<?= e($imgUrl); ?>" class="ge-gallery-vframe glightbox" data-gallery="ge-home-lookbook" aria-label="Golden Eye Lookbook Image <?= $idx + 1; ?>">
+                            <div class="ge-gallery-vframe-inner">
+                                <img src="<?= e($imgUrl); ?>" alt="Golden Eye Lookbook <?= $idx + 1; ?>" loading="lazy">
+                            </div>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <!-- SECTION 14: CONTACT CTA -->
 <section class="ge-cta-section">

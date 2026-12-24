@@ -72,6 +72,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Vertical Lookbook Gallery Swiper (2 slides on mobile, 5 on desktop)
+    if (typeof Swiper !== 'undefined' && document.getElementById('geGallerySwiper')) {
+        new Swiper('#geGallerySwiper', {
+            slidesPerView: 2,
+            spaceBetween: 12,
+            loop: true,
+            autoplay: {
+                delay: 3800,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+            },
+            navigation: {
+                nextEl: '.ge-gallery-next',
+                prevEl: '.ge-gallery-prev',
+            },
+            breakpoints: {
+                576: { slidesPerView: 2.5, spaceBetween: 14 },
+                768: { slidesPerView: 3, spaceBetween: 16 },
+                992: { slidesPerView: 4, spaceBetween: 18 },
+                1200: { slidesPerView: 5, spaceBetween: 20 },
+            },
+        });
+    }
+
     // GLightbox Gallery
     if (typeof GLightbox !== 'undefined') {
         GLightbox({

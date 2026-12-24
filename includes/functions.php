@@ -61,10 +61,8 @@ function ge_filter_products(array $products, array $filters = []): array
         }
         if (!empty($filters['gender']) && $filters['gender'] !== 'all') {
             $g = $product['gender'] ?? 'unisex';
-            if ($g !== $filters['gender'] && !($filters['include_unisex'] ?? true && $g === 'unisex')) {
-                return false;
-            }
-            if (!($filters['include_unisex'] ?? false) && $g !== $filters['gender']) {
+            $allowUnisex = in_array($filters['gender'], ['men', 'women'], true);
+            if ($g !== $filters['gender'] && !($allowUnisex && $g === 'unisex')) {
                 return false;
             }
         }
