@@ -68,7 +68,7 @@ ob_start();
                         <div class="alert alert-danger"><?= e($contactError); ?></div>
                     <?php endif; ?>
 
-                    <form id="geContactForm" action="enquiry-submit.php" method="post" novalidate>
+                    <form id="geContactForm" action="enquiry-submit.php" method="post" data-whatsapp-number="<?= e(WHATSAPP_NUMBER); ?>" novalidate>
                         <input type="hidden" name="csrf_token" value="<?= e($csrfToken); ?>">
                         <input type="hidden" name="product_id" value="">
                         <input type="hidden" name="product_name" value="Direct Contact Page Enquiry">
@@ -101,7 +101,7 @@ ob_start();
                             </div>
                             <div class="col-12 pt-2">
                                 <button type="submit" class="btn ge-btn-plum px-5 py-3">
-                                    Submit Enquiry <i class="bi bi-arrow-right ms-2"></i>
+                                    <i class="bi bi-whatsapp me-2"></i> Send Enquiry via WhatsApp
                                 </button>
                             </div>
                         </div>

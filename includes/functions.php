@@ -12,6 +12,21 @@ function e($value): string
 }
 
 /**
+ * Resolve dynamic base URL (works automatically on localhost and live production domains).
+ */
+function ge_base_url(): string
+{
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['SERVER_PORT'] ?? '') == 443)
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $scheme = $isHttps ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
+    $basePath = rtrim($scriptDir, '/');
+    return $scheme . '://' . $host . $basePath;
+}
+
+/**
  * Generate or retrieve CSRF token for forms.
  */
 function ge_csrf_token(): string

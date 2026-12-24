@@ -13,9 +13,10 @@ if (!$product) {
     $activePage = "collections";
     $hidePageBanner = true;
 } else {
-    $pageTitle = $product['name'] . " | Golden Eye";
+    $pageTitle = $product['name'] . " — " . $product['brand'] . " | Golden Eye";
     $metaDescription = $product['description'];
     $activePage = $product['category'];
+    $ogImage = $product['gallery'][0] ?? $product['image'];
     $hidePageBanner = true;
     $relatedProducts = ge_get_related_products($products, $product, 4);
 

@@ -19,19 +19,30 @@ ob_start();
             <h1 class="ge-section-title mt-2">Thank You<?= $receipt ? ', ' . e($receipt['name']) : ''; ?>.</h1>
             <div class="ge-gold-rule mb-4"></div>
 
-            <?php if ($receipt): ?>
+            <?php if ($receipt):
+                $waLines = ['*Golden Eye Boutique Enquiry* (' . $receipt['ref'] . ')'];
+                if (!empty($receipt['product'])) {
+                    $codeSuffix = !empty($receipt['product_id']) ? ' (' . strtoupper($receipt['product_id']) . ')' : '';
+                    $waLines[] = '*Enquiry For:* ' . $receipt['product'] . $codeSuffix;
+                }
+                $waLines[] = '*Name:* ' . $receipt['name'];
+                if (!empty($receipt['mobile'])) { $waLines[] = '*Mobile:* ' . $receipt['mobile']; }
+                if (!empty($receipt['email'])) { $waLines[] = '*Email:* ' . $receipt['email']; }
+                if (!empty($receipt['message'])) { $waLines[] = '*Message:* ' . $receipt['message']; }
+                $waFallbackUrl = 'https://wa.me/' . rawurlencode(WHATSAPP_NUMBER) . '?text=' . rawurlencode(implode("\n", $waLines));
+            ?>
                 <p class="lead text-muted mb-4">
                     Your enquiry has been validated for <strong><?= e($receipt['product'] ?: 'Boutique Consultation'); ?></strong>.
                     Reference ID: <span class="badge bg-dark text-gold"><?= e($receipt['ref']); ?></span>
                 </p>
                 <p class="small text-muted mb-4">
-                    Note: As this initial catalogue runs without a mail/database backend, you can also tap below to forward your enquiry directly to our WhatsApp concierge.
+                    If WhatsApp did not open automatically, tap below to send your complete enquiry directly to our Sector 67 concierge.
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <a href="<?= e(ge_whatsapp_url($receipt['product'] ?: null)); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                    <a href="<?= e($waFallbackUrl); ?>" target="_blank" rel="noopener noreferrer" class="btn ge-btn-whatsapp-green rounded-pill px-4">
                         <i class="bi bi-whatsapp me-2"></i> Send via WhatsApp
                     </a>
-                    <a href="collections.php" class="btn ge-btn-plum">Continue Browsing</a>
+                    <a href="collections.php" class="btn ge-btn-plum rounded-pill px-4">Continue Browsing</a>
                 </div>
             <?php else: ?>
                 <p class="text-muted mb-4">We appreciate your interest in Golden Eye. Explore our curated frames or reach us directly on WhatsApp.</p>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Golden Eye - Server-Side Enquiry Handler
- * Validates CSRF token, honeypot spam trap, and required fields.
+ * Validates CSRF token, honeypot spam trap, and strict field rules.
  */
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/functions.php';
@@ -24,24 +24,27 @@ if (!ge_verify_csrf($_POST['csrf_token'] ?? null)) {
     exit;
 }
 
-$fullName = trim((string) ($_POST['full_name'] ?? ''));
-$mobile   = trim((string) ($_POST['mobile'] ?? ''));
-$email    = trim((string) ($_POST['email'] ?? ''));
-$message  = trim((string) ($_POST['message'] ?? ''));
-$product  = trim((string) ($_POST['product_name'] ?? ''));
+$fullName  = trim((string) ($_POST['full_name'] ?? ''));
+$mobile    = trim((string) ($_POST['mobile'] ?? ''));
+$email     = trim((string) ($_POST['email'] ?? ''));
+$message   = trim((string) ($_POST['message'] ?? ''));
+$product   = trim((string) ($_POST['product_name'] ?? ''));
+$productId = trim((string) ($_POST['product_id'] ?? ''));
+
+$digitsOnly = preg_replace('/\D+/', '', $mobile);
 
 $errors = [];
-if (mb_strlen($fullName) < 2) {
-    $errors[] = 'Please provide your full name.';
+if (!preg_match('/^[\p{L}\s.\'-]{2,100}$/u', $fullName)) {
+    $errors[] = 'Please provide a valid full name (at least 2 letters).';
 }
-if (!preg_match('/^[0-9+\-\s()]{8,20}$/', $mobile)) {
-    $errors[] = 'Please provide a valid mobile number.';
+if (strlen($digitsOnly) < 10 || strlen($digitsOnly) > 15 || preg_match('/^(\d)\1{7,}$/', $digitsOnly)) {
+    $errors[] = 'Please provide a valid 10 to 15 digit mobile number.';
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Please provide a valid email address.';
 }
-if (mb_strlen($message) < 5) {
-    $errors[] = 'Please include a short message.';
+if (mb_strlen($message) < 5 || mb_strlen($message) > 1000) {
+    $errors[] = 'Please include a message between 5 and 1000 characters.';
 }
 
 if (!empty($errors)) {
@@ -50,12 +53,17 @@ if (!empty($errors)) {
     exit;
 }
 
-// Store validated summary in session flash for thank-you.php
-$_SESSION['ge_enquiry_receipt'] = [
-    'ref'     => 'GE-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 6)),
-    'name'    => $fullName,
-    'product' => $product,
-];
+// Build formatted WhatsApp message and redirect directly to WhatsApp
+$waLines = ['*New Golden Eye Boutique Enquiry*'];
+if ($product !== '') {
+    $codeSuffix = $productId !== '' ? ' (' . strtoupper($productId) . ')' : '';
+    $waLines[] = '*Enquiry For:* ' . $product . $codeSuffix;
+}
+$waLines[] = '*Name:* ' . $fullName;
+$waLines[] = '*Mobile:* ' . $mobile;
+$waLines[] = '*Email:* ' . $email;
+$waLines[] = '*Message:* ' . $message;
 
-header('Location: thank-you.php');
+$waUrl = 'https://wa.me/' . rawurlencode(WHATSAPP_NUMBER) . '?text=' . rawurlencode(implode("\n", $waLines));
+header('Location: ' . $waUrl);
 exit;

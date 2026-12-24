@@ -19,13 +19,13 @@ define('SITE_LOGO', 'assets/images/logo/golden-eye-logo.png');
 define('CONTACT_PHONE', '+91 79471 42419');
 define('CONTACT_PHONE_RAW', '+917947142419');
 define('WHATSAPP_NUMBER', '917947142419'); // International format without '+'
-define('CONTACT_EMAIL', '');
+define('CONTACT_EMAIL', 'care.goldeneye@gmail.com');
 define('BOUTIQUE_ADDRESS', 'M3M Urbana Premium, Sector 67, Gurugram, Haryana');
 define('BOUTIQUE_HOURS', 'Mon – Sun: 11:00 AM – 9:00 PM');
 
 // Social Media URLs (placeholders)
-define('SOCIAL_INSTAGRAM', 'https://instagram.com/');
-define('SOCIAL_FACEBOOK', 'https://facebook.com/');
+define('SOCIAL_INSTAGRAM', 'https://www.instagram.com/goldeneyem3m?utm_source=qr&cnvx=bmlpOTk1c2hwaWZq');
+define('SOCIAL_FACEBOOK', 'https://www.facebook.com/share/1ASH8w6whX/');
 define('SOCIAL_YOUTUBE', 'https://youtube.com/');
 
 // Pagination & Catalogue Defaults

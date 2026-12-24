@@ -24,7 +24,6 @@
                 <div class="d-flex gap-2 mt-4">
                     <a href="<?= e(SOCIAL_INSTAGRAM); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                     <a href="<?= e(SOCIAL_FACEBOOK); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="<?= e(SOCIAL_YOUTUBE); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                     <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
                 </div>
             </div>

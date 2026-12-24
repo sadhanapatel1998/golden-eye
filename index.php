@@ -162,7 +162,7 @@ $heroBanners = [
             </div>
             <div class="col-lg-6">
                 <span class="ge-kicker">GURUGRAM'S TRUSTED EYEWEAR STORE &bull; SINCE 2019</span>
-                <h2 class="ge-section-title mt-2">Eyewear That Speaks <span class="ge-italic-plum">Your Style.</span></h2>
+                <h1 class="ge-section-title mt-2">Eyewear That Speaks <span class="ge-italic-plum">Your Style.</span></h1>
                 <p class="lead text-dark mb-3">
                     Serving Sector 67, Gurugram since 2019, Golden Eye is your destination at M3M Urbana Premium for authentic designer eyewear and personalized eye care.
                 </p>
@@ -462,7 +462,9 @@ if (empty($homeGalleryImages) && !empty($galleryItems)) {
                 <button type="button" class="ge-slider-btn ge-gallery-next" aria-label="Next gallery slide">
                     <i class="bi bi-arrow-right"></i>
                 </button>
-                <a href="gallery.php" class="btn btn-sm ge-btn-outline-plum rounded-pill px-3 ms-1">View Gallery</a>
+                <a href="gallery.php" class="btn btn-sm ge-btn-plum rounded-pill px-4 ms-1">
+                    Show Gallery <i class="bi bi-arrow-right ms-1"></i>
+                </a>
             </div>
         </div>
 

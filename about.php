@@ -18,9 +18,9 @@ ob_start();
             <div class="col-lg-6">
                 <div class="ge-about-collage">
                     <div class="ge-about-arch-frame">
-                        <img src="https://images.unsplash.com/photo-1531853867013-ae14926dd6ea?auto=format&fit=crop&w=900&q=80" alt="Golden Eye Fashion Editorial" class="ge-about-photo-main" loading="lazy">
+                        <img src="assets/images/resource/about-girl.jpg" alt="Golden Eye Fashion Editorial" class="ge-about-photo-main" loading="lazy">
                     </div>
-                    <img src="https://images.unsplash.com/photo-1626226147500-5728057feb67?auto=format&fit=crop&w=800&q=80" alt="Curated Optical Frames" class="ge-about-photo-overlap ge-float-anim" loading="lazy">
+                    <img src="assets/images/resource/about-small.jpg" alt="Curated Optical Frames" class="ge-about-photo-overlap ge-float-anim" loading="lazy">
                     <div class="ge-about-badge">
                         <span class="ge-about-badge-icon"><i class="bi bi-award"></i></span>
                         <div>
@@ -105,7 +105,7 @@ ob_start();
                     Combining luxury fashion curation with clinical optical precision at M3M Urbana Premium, Sector 67.
                 </p>
                 <div class="ge-about-arch-frame w-100" style="height: 320px;">
-                    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80" alt="Curated Luxury Eyewear at Golden Eye" class="ge-about-photo-main" loading="lazy">
+                    <img src="assets/images/resource/sunglass.jpg" alt="Curated Luxury Eyewear at Golden Eye" class="ge-about-photo-main" loading="lazy">
                 </div>
             </div>
 
@@ -215,7 +215,7 @@ ob_start();
             <div class="col-lg-5">
                 <div class="ge-cta-visual-wrap ge-float-anim">
                     <div class="ge-cta-img-frame">
-                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=80" alt="Golden Eye Sector 67 Gurugram" class="ge-cta-float-img" loading="lazy">
+                        <img src="assets/images/resource/sunglass2.jpg" alt="Golden Eye Sector 67 Gurugram" class="ge-cta-float-img" loading="lazy">
                     </div>
                     <div class="ge-cta-float-pill">
                         <i class="bi bi-stars"></i>

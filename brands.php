@@ -75,7 +75,7 @@ ob_start();
             <div class="col-lg-5">
                 <div class="ge-brand-sourcing-frame">
                     <div class="ge-brand-sourcing-img">
-                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=80" alt="Golden Eye Designer Frame Styling" loading="lazy">
+                        <img src="assets/images/resource/sunglass2.jpg" alt="Golden Eye Designer Frame Styling" loading="lazy">
                     </div>
                     <div class="ge-brand-sourcing-caption">
                         <span class="text-gold text-uppercase">M3M Urbana Premium</span>

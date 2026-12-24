@@ -40,7 +40,7 @@ $csrfToken = ge_csrf_token();
                     <h4 class="ge-modal-form-heading h5 mb-1" id="geEnquiryModalLabel">Request Details &amp; Pricing</h4>
                     <p class="text-muted small mb-3">Fields marked with * are required.</p>
 
-                    <form id="geEnquiryForm" action="enquiry-submit.php" method="post" novalidate>
+                    <form id="geEnquiryForm" action="enquiry-submit.php" method="post" data-whatsapp-number="<?= e(WHATSAPP_NUMBER); ?>" novalidate>
                         <input type="hidden" name="csrf_token" value="<?= e($csrfToken); ?>">
                         <input type="hidden" name="product_id" id="geEnquiryProductId" value="">
                         <input type="hidden" name="product_name" id="geEnquiryProductName" value="">
@@ -79,8 +79,8 @@ $csrfToken = ge_csrf_token();
 
                             <div class="col-12 pt-2">
                                 <button type="submit" class="btn ge-btn-plum w-100 py-2">
-                                    <span>Submit Enquiry</span>
-                                    <i class="bi bi-send ms-2"></i>
+                                    <i class="bi bi-whatsapp me-2"></i>
+                                    <span>Send Enquiry via WhatsApp</span>
                                 </button>
                             </div>
                         </div>
