@@ -402,6 +402,7 @@ h4,
 }
 
 .ge-nav-link::after {
+  display: none;
   content: "";
   position: absolute;
   left: 0;

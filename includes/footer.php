@@ -24,7 +24,6 @@
                 <div class="d-flex gap-2 mt-4">
                     <a href="<?= e(SOCIAL_INSTAGRAM); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                     <a href="<?= e(SOCIAL_FACEBOOK); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="<?= e(SOCIAL_PINTEREST); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
                     <a href="<?= e(SOCIAL_YOUTUBE); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                     <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer" class="ge-footer-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
                 </div>
@@ -84,7 +83,7 @@
             <p class="mb-0 small">&copy; <?= date('Y'); ?> <?= e(SITE_NAME); ?> &mdash; <?= e(SITE_TAGLINE); ?>. All Rights Reserved.</p>
             <p class="mb-0 small">
                 <a href="privacy-policy.php" class="ge-footer-legal me-3">Privacy Policy</a>
-                <span class="opacity-75">Developed By: <span class="text-gold">Golden Eye Digital Studio (Placeholder)</span></span>
+                <span class="opacity-75">Developed By: <a href="https://hoverbusinessservices.com/" class="text-gold text-decoration-none">Hover Business Services LLP.</a></span>
             </p>
         </div>
     </div>

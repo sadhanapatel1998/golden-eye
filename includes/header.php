@@ -67,7 +67,6 @@ $ogImage = $ogImage ?? 'https://images.unsplash.com/photo-1531853867013-ae14926d
             <div class="ge-top-bar-right d-flex align-items-center gap-3">
                 <a href="<?= e(SOCIAL_INSTAGRAM); ?>" target="_blank" rel="noopener noreferrer" class="ge-social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                 <a href="<?= e(SOCIAL_FACEBOOK); ?>" target="_blank" rel="noopener noreferrer" class="ge-social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                <a href="<?= e(SOCIAL_PINTEREST); ?>" target="_blank" rel="noopener noreferrer" class="ge-social-icon" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
                 <a href="<?= e(ge_whatsapp_url()); ?>" target="_blank" rel="noopener noreferrer" class="ge-social-icon" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
             </div>
         </div>
@@ -240,7 +239,7 @@ $ogImage = $ogImage ?? 'https://images.unsplash.com/photo-1531853867013-ae14926d
 <div class="offcanvas offcanvas-end ge-mobile-offcanvas" tabindex="-1" id="geMobileNav" aria-labelledby="geMobileNavLabel">
     <div class="offcanvas-header ge-mobile-offcanvas-header">
         <div class="ge-logo-box-sm" id="geMobileNavLabel">
-            <img src="<?= e(SITE_LOGO); ?>" alt="<?= e(SITE_NAME); ?>" height="38">
+            <img src="<?= e(SITE_LOGO); ?>" alt="<?= e(SITE_NAME); ?>" height="44" style="width: auto; object-fit: contain;">
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
