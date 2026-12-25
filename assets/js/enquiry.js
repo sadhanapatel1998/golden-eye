@@ -63,11 +63,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 errorMsg = 'Name can only contain letters, spaces, dots, or hyphens.';
             }
         } else if (name === 'mobile') {
-            const digits = val.replace(/\D/g, '');
-            if (digits.length < 10 || digits.length > 15) {
-                errorMsg = 'Please enter a valid 10 to 15 digit mobile number.';
-            } else if (/^(\d)\1{7,}$/.test(digits)) {
-                errorMsg = 'Please enter a real mobile number.';
+            const compact = val.replace(/[\s()-]/g, '');
+            const indianMatch = /^(?:\+?91|0)?([6-9]\d{9})$/.exec(compact);
+            if (!indianMatch) {
+                errorMsg = 'Please enter a valid 10-digit Indian mobile number (starting with 6–9).';
+            } else if (/^(\d)\1{9}$/.test(indianMatch[1])) {
+                errorMsg = 'Please enter a valid Indian mobile number.';
             }
         } else if (name === 'email') {
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {

@@ -61,8 +61,8 @@ $csrfToken = ge_csrf_token();
 
                             <div class="col-md-6">
                                 <label for="geMobile" class="form-label ge-form-label small mb-1">Mobile Number *</label>
-                                <input type="tel" class="form-control form-control-sm ge-form-control" id="geMobile" name="mobile" required pattern="^[0-9+\-\s()]{8,20}$" placeholder="+91 98765 43210">
-                                <div class="invalid-feedback">Please enter a valid mobile number.</div>
+                                <input type="tel" class="form-control form-control-sm ge-form-control" id="geMobile" name="mobile" required pattern="^(?:\+91[\s\-]?|91[\s\-]?|0)?[6-9]\d{4}[\s\-]?\d{5}$" placeholder="+91 98765 43210">
+                                <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number (starting with 6–9).</div>
                             </div>
 
                             <div class="col-md-6">

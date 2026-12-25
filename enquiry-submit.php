@@ -31,14 +31,14 @@ $message   = trim((string) ($_POST['message'] ?? ''));
 $product   = trim((string) ($_POST['product_name'] ?? ''));
 $productId = trim((string) ($_POST['product_id'] ?? ''));
 
-$digitsOnly = preg_replace('/\D+/', '', $mobile);
+$compactMobile = preg_replace('/[\s()-]+/', '', $mobile);
 
 $errors = [];
 if (!preg_match('/^[\p{L}\s.\'-]{2,100}$/u', $fullName)) {
     $errors[] = 'Please provide a valid full name (at least 2 letters).';
 }
-if (strlen($digitsOnly) < 10 || strlen($digitsOnly) > 15 || preg_match('/^(\d)\1{7,}$/', $digitsOnly)) {
-    $errors[] = 'Please provide a valid 10 to 15 digit mobile number.';
+if (!preg_match('/^(?:\+?91|0)?([6-9]\d{9})$/', $compactMobile, $m) || preg_match('/^(\d)\1{9}$/', $m[1])) {
+    $errors[] = 'Please provide a valid 10-digit Indian mobile number (starting with 6–9).';
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $errors[] = 'Please provide a valid email address.';

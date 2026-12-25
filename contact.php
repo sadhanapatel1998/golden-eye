@@ -86,8 +86,8 @@ ob_start();
                             </div>
                             <div class="col-md-6">
                                 <label for="geContactMobile" class="form-label small fw-semibold">Mobile Number *</label>
-                                <input type="tel" id="geContactMobile" name="mobile" class="form-control ge-form-control" placeholder="+91 98765 43210" required pattern="^[0-9+\-\s()]{8,20}$">
-                                <div class="invalid-feedback">Please enter a valid mobile number.</div>
+                                <input type="tel" id="geContactMobile" name="mobile" class="form-control ge-form-control" placeholder="+91 98765 43210" required pattern="^(?:\+91[\s\-]?|91[\s\-]?|0)?[6-9]\d{4}[\s\-]?\d{5}$">
+                                <div class="invalid-feedback">Please enter a valid 10-digit Indian mobile number (starting with 6–9).</div>
                             </div>
                             <div class="col-md-6">
                                 <label for="geContactEmail" class="form-label small fw-semibold">Email Address *</label>
